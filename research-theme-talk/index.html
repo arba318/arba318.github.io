@@ -431,7 +431,6 @@ function researchDirection(){
   const matrix=(cols,items,style)=>`<div class="matrix" style="--cols:${cols}">${items.map((x,i)=>`<span class="${style(i)}">${x}</span>`).join('')}</div>`;
   const sequence=(...steps)=>'<ol class="sequence">'+steps.map((s,i)=>`<li style="--step:${i}">${s}</li>`).join('')+'</ol>';
   const result=s=>'<output>'+s+'</output>';
-  const lab=['Hsiang-Yun Cheng, CITI research overview','https://homepage.citi.sinica.edu.tw/pages/hycheng/descriptions_en.html'];
   const tris=['Wu et al., Tris-GCN, ISLPED 2026','https://doi.org/10.1145/3816440.3818567'];
   const slides=[
     {
@@ -442,7 +441,6 @@ function researchDirection(){
       caption:'Following one prediction through a device',
       draw:()=>sequence('An input arrives and starts the deadline clock.','The device retrieves model weights and input data.','The processor computes intermediate features.','The application receives the prediction.')+result('Where does the device spend time and energy?'),
       note:['What makes this a co-design question?','Software decides which operations to execute and in what order. Hardware determines how much data can stay nearby and how many operations can run together. I would first measure the best software schedule I can find on a fixed device. Then I would test whether changing one hardware constraint shifts that limit.'],
-      source:lab
     },
     {
       name:'Memory reuse',tag:'Mechanism 1: data movement',
@@ -551,7 +549,6 @@ function researchDirection(){
       caption:'Proposed tests and alternative explanations',
       draw:()=>row('Repeated weight reads','Vary local capacity')+row('A saturated memory link','Vary bandwidth')+row('No gain from either','Inspect compute stalls')+result('Which constraint changes the number of requests the device can serve?'),
       note:['What would count as a contribution?','I would aim for a rule that predicts when to group requests, when to run them immediately and when local memory capacity changes that decision. I would test the rule on workloads outside the calibration set. If the simulated baseline fails to reproduce measured trends, I would revise the model before drawing hardware conclusions.'],
-      source:lab
     }
   ];
   // The lesson at each index explains the corresponding talk slide.
@@ -712,7 +709,7 @@ function researchDirection(){
       b:['What I still need to establish','A baseline is a reference method. I would compare immediate execution and fixed batches against the timer rule on the same requests. I would test new arrival patterns before claiming the rule generalizes.'],
       caption:'Practice: choose a possible experimental outcome',options:['Fewer misses','No difference','More misses'],
       draw:i=>meter('Fixed batch: deadline misses','10 of 100',.5)+meter('Timer: deadline misses',[5,10,15][i]+' of 100',[.25,.5,.75][i],true)+row('Common scale','0 to 20 misses')+result(['Check energy and accuracy before choosing.','The timer shows no benefit on this trace.','Recheck the reserve and queue delays.'][i]),
-      note:['What if the professor asks what is new about this?','I have not established novelty yet. Dynamic batching already exists. I want to test when memory reuse saves enough time and energy to justify waiting. I would compare existing methods first, then use the remaining bottlenecks to decide whether a hardware change is worth studying.'],source:lab
+      note:['What if the professor asks what is new about this?','I have not established novelty yet. Dynamic batching already exists. I want to test when memory reuse saves enough time and energy to justify waiting. I would compare existing methods first, then use the remaining bottlenecks to decide whether a hardware change is worth studying.']
     }
   ];
   const vocabulary=[
@@ -734,6 +731,62 @@ function researchDirection(){
     lesson.tag='Basic review '+(i+1)+' of '+lessons.length+': '+lesson.name;
     slides.push(lesson);
   });
+  const miscStart=slides.length;
+  const misc=[
+    {
+      name:'Hardware or software?',talk:0,title:'Does the lab redesign chips?',
+      a:['Both hardware and software','Some projects change how a program runs on existing hardware. Others propose changing what a chip can do or how its parts communicate. Computer architects can evaluate a proposed design before anyone manufactures it.'],
+      b:['Imagine a Raspberry Pi','Suppose a model runs slowly because the processor keeps fetching weights. Software can reorganize the work to reuse a copy. A hardware designer could give the processor more local memory or add a circuit that computes near the data.'],
+      caption:'One workload, three possible changes',options:['Model','Schedule','Hardware'],
+      draw:i=>art('Software changes the work or its order. Hardware changes the available computing resources.',
+        wire(190,44,190,70,i===0)+wire(190,109,190,134,i===1)+
+        box(34,6,312,38,i===0?'Model: remove a filter':'Model: choose the work',i===0?peach:dim)+
+        box(34,70,312,39,i===1?'Schedule: reuse a weight block':'Schedule: order the work',i===1?peach:dim)+
+        box(34,134,312,39,i===2?'Hardware: add local memory':'Hardware: execute the work',i===2?peach:dim))+
+        result(['FAMP changes which filters the model uses.','SPATEM plans where and when work runs.','Tris-GCN changes where arithmetic can happen.'][i]),
+      note:['How does this differ from circuit design?','An architect might decide a memory unit needs an adder and specify how data reach it. A circuit designer works out how to build that adder within timing, area and power limits. Fabrication is the later step of physically making the chip.']
+    },
+    {
+      name:'Inside the SSD',talk:6,title:'Where does the calculation happen?',
+      a:['Conventional storage','Imagine a graph stored on a solid-state drive (SSD). In a conventional setup, the drive sends the requested data to the host computer. Its processor then gathers information from neighbors and applies the model’s weights.'],
+      b:['The Tris-GCN proposal','The authors give specialized blocks inside the drive different jobs. Some combine information from neighboring nodes. Others apply learned weights inside flash memory. A controller coordinates the work, and intermediate results still move within the drive.'],
+      caption:'Simplified path for one graph operation',options:['Conventional SSD','Tris-GCN'],
+      draw:i=>art('The host computes in the conventional path. The proposed drive performs selected calculations internally.',
+        '<rect x="5" y="8" width="218" height="166" rx="9" stroke="#a0d6b6" fill="none"/>'+
+        label(114,32,'SSD')+box(18,46,192,42,i?'Aggregate features':'Read stored data',i?peach:mint)+
+        wire(114,88,114,113)+box(18,113,192,44,i?'Apply weights':'Send features',i?peach:mint)+
+        wire(210,135,248,135)+label(311,62,'Host CPU')+box(248,113,126,44,i?'Use result':'Calculate',i?mint:peach))+
+        result(i?'Selected calculations move into the drive.':'The host receives the inputs and computes.'),
+      note:['Could I do this by installing software on an ordinary SSD?','No. Software can change which data it requests, but it cannot add missing circuits. Tris-GCN relies on specialized flash operations and additional hardware. Processing-in-memory means computing within memory. In-storage processing means doing work inside a drive, which may also include its controller.'],
+      source:tris
+    },
+    {
+      name:'Design and fabrication',talk:7,title:'How can you test a chip before making it?',
+      a:['What the authors evaluated','In Section 4.1.1, the Tris-GCN authors describe extending SimpleSSD, a software simulator, to estimate execution time and energy. They also used circuit design tools to estimate the cost of extra hardware. The paper does not report fabricating the proposed SSD.'],
+      b:['What the evidence means','A simulator lets researchers compare designs on the same workload. Its estimates depend on assumptions about the components. Measurements from a physical chip would provide a different kind of evidence.'],
+      caption:'Tris-GCN evaluation workflow',options:['Simulation','Power','Synthesis'],
+      draw:i=>sequence(...[
+        ['Describe the proposed drive in SimpleSSD.','Run the graph workload on the model.','Compare simulated execution time and energy.'],
+        ['Estimate controller power with Xilinx Power Estimator.','Obtain component timing from the model.','Multiply average power by operating time.'],
+        ['Describe the extra digital logic.','Map it to logic gates with Synopsys Design Compiler.','Estimate area and power using technology scaling.']
+      ][i])+result(['Simulation predicts behavior.','Watts multiplied by seconds give joules.','Synthesis produces a circuit design.'][i]),
+      note:['Where would an FPGA fit?','A field-programmable gate array (FPGA) is a chip whose logic can be reconfigured. A researcher could prototype a digital controller on one before manufacturing custom silicon. That is a possible research step, not a claim that the authors built the complete Tris-GCN drive on an FPGA.'],
+      source:[tris[0]+', Section 4.1.1',tris[1]]
+    },
+    {
+      name:'My research interests',talk:11,title:'How would I explain my interest in co-design?',
+      a:['My starting point','I have experience integrating embedded hardware and writing application software. I want to understand why a device spends so much time or energy on a particular task before choosing what to change.'],
+      b:['What I want to learn','I would start by measuring an inference workload on existing hardware. If changing the schedule does not meet the target, I would investigate whether a different memory design could help. I want to learn how to test that idea.'],
+      caption:'A possible first project',
+      draw:()=>sequence('Measure one model on an embedded device.','Identify where the processor waits.','Test software changes on the same device.','Model a hardware change if the limit remains.')+
+        result('Which change saves energy while still meeting the deadline?'),
+      note:['What could I ask Professor Cheng?','For a student starting with embedded systems experience, how would a project in your group progress from simulation to hardware testing? Are there opportunities to prototype on an FPGA or participate in chip fabrication?']
+    }
+  ];
+  misc.forEach((slide,i)=>{
+    slide.tag='Misc. '+(i+1)+' of '+misc.length+': '+slide.name;
+    slides.push(slide);
+  });
   const select=make('select'),count=make('span','count');
   select.setAttribute('aria-label','Research direction slide');
   const prev=make('button','view-choice','Previous'),next=make('button','view-choice','Next');
@@ -741,14 +794,17 @@ function researchDirection(){
   const talkGroup=make('optgroup'),reviewGroup=make('optgroup');
   talkGroup.label='Interview presentation';
   reviewGroup.label='Basic review and practice';
-  select.append(talkGroup,reviewGroup);
+  const miscGroup=make('optgroup');
+  miscGroup.label='Misc.';
+  select.append(talkGroup,reviewGroup,miscGroup);
   strip.append(count,select,toggle,prev,next);
   slides.forEach((s,n)=>{
-    const review=n>=talkLength;
-    const group=review?reviewGroup:talkGroup;
-    group.append(new Option((review?'Review '+(n-talkLength+1):n+1)+'. '+s.name,n));
+    const review=n>=talkLength&&n<miscStart;
+    const group=n>=miscStart?miscGroup:review?reviewGroup:talkGroup;
+    const prefix=n>=miscStart?'Misc. '+(n-miscStart+1):review?'Review '+(n-talkLength+1):n+1;
+    group.append(new Option(prefix+'. '+s.name,n));
     const v=make('article','paper-view'),split=make('div','split'),copy=make('div','copy');
-    if(review)v.classList.add('review');
+    if(n>=talkLength)v.classList.add('review');
     v.id='direction-'+(n+1);
     v.append(make('div','meta',s.tag),make('h2','',s.title),split);
     if(s.draw){
@@ -799,18 +855,21 @@ function researchDirection(){
   section.replaceChildren(strip,frame,hint);
   const deck=registerDeck(section,frame,slides.map(s=>s.name),'Research direction',(n)=>{
     select.value=String(n);
-    const review=n>=talkLength;
-    count.textContent=review?(n-talkLength+1)+' / '+lessons.length:(n+1)+' / '+talkLength;
+    const extra=n>=miscStart,review=n>=talkLength;
+    count.textContent=extra?(n-miscStart+1)+' / '+misc.length:review?(n-talkLength+1)+' / '+lessons.length:(n+1)+' / '+talkLength;
     toggle.textContent=review?'Back to talk':'Basics';
-    toggle.title=review?'Return to the matching presentation slide':'Review the terms on this slide';
-    next.textContent=n===talkLength-1?'Start review':'Next';
-    hint.textContent=review?'Try answering aloud before opening the practice question. Back to talk returns to the matching slide.':'Left / right or swipe: change slide. Choose Basics to review this topic.';
+    toggle.title=review?'Return to the related presentation slide':'Review the terms on this slide';
+    next.textContent=n===miscStart-1?'Misc.':n===talkLength-1?'Start review':'Next';
+    hint.textContent=extra?'Open the question for more detail. Back to talk returns to the related slide.':review?'Try answering aloud before opening the practice question. Back to talk returns to the matching slide.':'Left / right or swipe: change slide. Choose Basics to review this topic.';
     prev.disabled=n===0;next.disabled=n===slides.length-1;
     if(document.activeElement===prev&&prev.disabled)next.focus({preventScroll:true});
     if(document.activeElement===next&&next.disabled)prev.focus({preventScroll:true});
   });
   select.onchange=()=>deck.show(select.selectedIndex,true,true);
-  toggle.onclick=()=>deck.show(deck.at<talkLength?deck.at+talkLength:deck.at-talkLength,true,true);
+  toggle.onclick=()=>{
+    const n=deck.at;
+    deck.show(slides[n].talk??(n<talkLength?n+talkLength:n-talkLength),true,true);
+  };
   prev.onclick=()=>deck.show(deck.at-1,true,true);
   next.onclick=()=>deck.show(deck.at+1,true,true);
 }
