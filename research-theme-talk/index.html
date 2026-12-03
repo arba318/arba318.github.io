@@ -153,7 +153,8 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
 #introduction .control-studies a{text-decoration-thickness:1px;text-decoration-color:#8da69b}
 #introduction .control-studies a:hover{color:var(--accent)}
 #introduction .control-studies p{margin:.38em 0 0;text-wrap:pretty}
-#introduction .control-studies p:last-child{font-weight:600;color:#30594f;font-size:.93em}
+#introduction .control-studies:not(.study-overview) p:last-child,#introduction .observation{font-weight:600;color:#30594f;font-size:.93em}
+#introduction .study-overview b{color:var(--accent)}
 #introduction .summary{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,3vw,4rem);align-items:start}
 #introduction .copy{font-size:clamp(1.08rem,1.38vw,1.7rem);line-height:1.43;text-wrap:pretty}
 #introduction .copy p{margin:0 0 .94em}
@@ -302,65 +303,91 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
   </div>
 </article>
 <article class="paper-view" data-topic="Sensors and telemetry">
-  <div class="meta">Distributed sensing and wireless communication</div>
-  <h2>Which readings reach the dashboard?</h2>
-  <div class="summary">
-    <figure class="bench">
-      <figcaption>Geo-Goat: share of scheduled updates received</figcaption>
-      <div class="meter"><span>Beside the gateway</span><strong>61.7%</strong><div><i style="width:61.7%"></i></div></div>
-      <div class="meter"><span>30 metres</span><strong>42.0%</strong><div><i style="width:42%"></i></div></div>
-      <div class="meter hot"><span>100 metres</span><strong>25.9%</strong><div><i style="width:25.9%"></i></div></div>
-      <p class="finding">Even beside the gateway, 38.3% of scheduled updates were missing.</p>
-    </figure>
-    <div class="copy">
-      <p><b>Architecture across the air-quality studies</b>Distributed nodes measure local conditions. A low-power radio carries readings to a central receiver. In the particulate monitoring study, LoRa carries the sensor’s PM2.5 estimate for cloud display.</p>
-      <p><b>What the Geo-Goat team measured</b>We compared received updates with scheduled updates over 80 minutes at each distance. A missing record could reflect a missed sensor reading, a failed transmission or a storage problem.</p>
-      <p><b>How I would isolate the loss</b>Give every scheduled sample an ID and compare the records at each step, from acquisition to storage.</p>
+  <h2>Sensors and telemetry</h2>
+  <p class="architecture-line">Each system collects a physical measurement. The projects differ in where they process it and how they deliver it to the user.</p>
+  <div class="control-studies study-overview">
+    <div>
+      <h3><a href="#air-quality">Campus air-quality network</a></h3>
+      <p><b>Core idea:</b> Show how outdoor air quality varies across campus.</p>
+      <p><b>Architecture:</b> Distributed sensors send readings over a low-power wide-area network. A central system converts and stores the readings, calculates air-quality indices, and sends them to a cloud dashboard.</p>
+    </div>
+    <div>
+      <h3><a href="#lora-pm">LoRa particulate monitoring</a></h3>
+      <p><b>Core idea:</b> Collect fine-particle measurements from low-cost field stations.</p>
+      <p><b>Architecture:</b> Each sensor estimates the concentration of fine particles (PM2.5). A LoRa radio sends the readings to a receiver for cloud display. Sensor accuracy and radio delivery require separate tests.</p>
+    </div>
+    <div>
+      <h3><a href="#radio">Geo-Goat telemetry</a></h3>
+      <p><b>Core idea:</b> Track whether a goat stays within a defined boundary.</p>
+      <p><b>Architecture:</b> GPS collars send updates through a gateway to a dashboard that shows boundary status.</p>
+      <p class="observation">The system received 61.7% of scheduled updates beside the gateway, 42.0% at 30 m, and 25.9% at 100 m.</p>
+    </div>
+    <div>
+      <h3><a href="#esp32-sound">ESP32 sound acquisition</a></h3>
+      <p><b>Core idea:</b> Measure campus sound levels with a low-cost device and check its readings against a reference meter.</p>
+      <p><b>Architecture:</b> An ESP32 board records sound levels, stores readings locally, and sends them to MATLAB for analysis.</p>
+      <p class="observation">Calibration covered 20–80 dB. Mean error was below 2.3 dB.</p>
     </div>
   </div>
-  <div class="related"><strong>Project details</strong><a href="#air-quality">Air-quality network</a><a href="#lora-pm">PM2.5 and LoRa</a><a href="#radio">Geo-Goat</a><a href="#esp32-sound">ESP32 acquisition</a></div>
 </article>
 <article class="paper-view" data-topic="Vision and edge inference">
-  <div class="meta">Computer vision on embedded devices</div>
-  <h2>What happens between a frame and a decision?</h2>
-  <div class="summary">
-    <figure class="bench">
-      <figcaption>My.BoardHub on Raspberry Pi 5</figcaption>
-      <ol class="sequence">
-        <li style="--step:0">The camera supplies a 480p frame.</li>
-        <li style="--step:1">MTCNN finds the face in the frame.</li>
-        <li style="--step:2">Inception-ResNet-V1 extracts a numerical description for recognition.</li>
-      </ol>
-      <div class="row"><span>Mean recognition F1 over three days</span><strong>94.28%</strong></div>
-      <div class="row"><span>Reported throughput</span><strong>7.6 frames/s</strong></div>
-      <p class="caption">The thesis reports slight overfitting even after the team increased training images per resident from two to six.</p>
-    </figure>
-    <div class="copy">
-      <p><b>Different tasks need different features</b>In our wearable letter recognition study, MediaPipe located hand landmarks. A lightweight classifier used their positions to predict an isolated letter on a Raspberry Pi.</p>
-      <p><b>Detection and measurement</b>The river monitoring team ran a YOLO detector on a Jetson Orin Nano. Gauge observations formed a time series for a ten-minute forecast.</p>
-      <p><b>What I want to measure next</b>How much time does each stage spend on computation, and how much does it spend waiting for data?</p>
+  <h2>Vision and edge inference</h2>
+  <p class="architecture-line">The first three systems process images on local devices. The fourth compares detectors in the cloud.</p>
+  <div class="control-studies study-overview">
+    <div>
+      <h3><a href="#boardhub">My.BoardHub</a></h3>
+      <p><b>Core idea:</b> Recognize registered residents on a Raspberry Pi 5.</p>
+      <p><b>Architecture:</b> MTCNN locates faces. Inception-ResNet-V1 converts each face into a vector for comparison with enrolled faces.</p>
+      <p class="observation">Three-day mean F1: 94.28%. Speed: 7.6 frames/s at 480p. Slight overfitting remained after we increased training images from two to six per resident.</p>
+    </div>
+    <div>
+      <h3><a href="#asl">Wearable letter recognition</a></h3>
+      <p><b>Core idea:</b> Recognize individual American Sign Language letters from hand positions.</p>
+      <p><b>Architecture:</b> A head-mounted camera captures the hand. MediaPipe locates landmarks, and a lightweight classifier on a Raspberry Pi uses their positions to predict a letter.</p>
+      <p class="observation">The team reported 90% accuracy during deployment.</p>
+    </div>
+    <div>
+      <h3><a href="#jetson-river">River-level monitoring</a></h3>
+      <p><b>Core idea:</b> Read a river gauge from camera images and forecast the water level ten minutes ahead.</p>
+      <p><b>Architecture:</b> A Jetson Orin Nano runs YOLO on gauge images. A database stores the readings in time order. A SARIMA model uses the history to generate a forecast.</p>
+    </div>
+    <div>
+      <h3><a href="#yolo-benchmark">YOLO water-level benchmark</a></h3>
+      <p><b>Core idea:</b> Compare detector variants on the same water-level monitoring task.</p>
+      <p><b>Architecture:</b> The team trained and tested YOLOv5 and YOLOv8 variants on labeled images in the cloud.</p>
+      <p class="observation">YOLOv5xu and YOLOv8x both reached 82.1% mean average precision. Water-level error in centimetres requires a separate test.</p>
     </div>
   </div>
-  <div class="related"><strong>Project details</strong><a href="#boardhub">My.BoardHub</a><a href="#asl">Wearable recognition</a><a href="#jetson-river">River monitoring</a><a href="#yolo-benchmark">YOLO benchmark</a></div>
 </article>
 <article class="paper-view" data-topic="Evidence and evaluation">
-  <div class="meta">Literature reviews and system evaluation</div>
-  <h2>How far did the evidence go beyond the model?</h2>
-  <div class="summary">
-    <figure class="bench">
-      <figcaption>Bell-pepper monitoring review manuscript, 61 studies</figcaption>
-      <div class="meter"><span>Model only</span><strong>55</strong><div><i style="width:90.16%"></i></div></div>
-      <div class="meter"><span>Laboratory prototype</span><strong>3</strong><div><i style="width:4.92%"></i></div></div>
-      <div class="meter hot"><span>Pilot field deployment</span><strong>3</strong><div><i style="width:4.92%"></i></div></div>
-      <p class="finding">Only six studies reported a prototype or pilot deployment.</p>
-    </figure>
-    <div class="copy">
-      <p><b>How we compared studies</b>We grouped the evidence by what researchers tested. Model evaluation shows how predictions compare with labels. A prototype also lets us measure execution on a device.</p>
-      <p><b>A similar question in accessibility</b>Our team combined automated checks with manual inspection of 27 Philippine government websites. I contributed to the investigation. Passing a check does not establish that a user can finish a transaction.</p>
-      <p><b>What this means for edge AI</b>I want to test whether correct predictions arrive on time under a realistic workload.</p>
+  <h2>Evidence and evaluation</h2>
+  <p class="architecture-line">These studies ask what researchers actually tested and which claims their evidence supports.</p>
+  <div class="control-studies study-overview">
+    <div>
+      <h3><a href="#pepper-review">Bell-pepper monitoring review</a></h3>
+      <p><b>Core idea:</b> Determine how often disease and pest monitoring systems progressed beyond model testing.</p>
+      <p><b>Study design:</b> We classified 61 studies by the most advanced stage of evaluation each reported.</p>
+      <p class="observation">55 tested models only, three tested laboratory prototypes, and three reported field pilots.</p>
+    </div>
+    <div>
+      <h3><a href="#accessibility">E-government accessibility</a></h3>
+      <p><b>Core idea:</b> Identify barriers on Philippine government websites.</p>
+      <p><b>Study design:</b> I contributed to the investigation. Our team identified 45 sites, found URLs for 37, and combined automated checks with manual inspection on the 27 reachable sites.</p>
+      <p class="observation">The detailed accessibility findings apply to those 27 sites.</p>
+    </div>
+    <div>
+      <h3><a href="#pedestrian-review">Pedestrian safety review</a></h3>
+      <p><b>Core idea:</b> Examine how technology helps pedestrians cross roads safely.</p>
+      <p><b>Study design:</b> The scoping review grouped 35 papers into six themes, including sensing, warnings, and connected vehicles.</p>
+      <p class="observation">Detecting a pedestrian does not establish that a driver received a warning in time to yield.</p>
+    </div>
+    <div>
+      <h3><a href="#tungro-review">Rice tungro review</a></h3>
+      <p><b>Core idea:</b> Examine the evidence for running rice tungro recognition models on resource-constrained devices.</p>
+      <p><b>Study design:</b> This systematic review covers prior research. The MobileNetV3 project is a separate development study.</p>
+      <p class="observation">My evaluation question: did researchers measure runtime and memory use on the intended device?</p>
     </div>
   </div>
-  <div class="related"><strong>Project details</strong><a href="#pepper-review">Evidence review</a><a href="#accessibility">Accessibility audit</a><a href="#pedestrian-review">Pedestrian safety</a><a href="#tungro-review">Rice tungro review</a></div>
 </article>
 <article class="paper-view" data-topic="My research interests">
   <div class="meta">From application development to computer architecture</div>
