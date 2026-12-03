@@ -411,31 +411,28 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
   </div>
   <div class="related"><strong>Worked examples</strong><a href="#direction-2">Reusing weights</a><a href="#direction-3">Locating a bottleneck</a><a href="#direction-4">Memory versus compute</a></div>
 </article>
-<article class="paper-view" data-topic="Overlap with Prof. Cheng’s lab">
-  <div class="meta">Research fit with Prof. Hsiang-Yun Cheng’s lab</div>
-  <h2>Can memory reuse help meet deadlines?</h2>
+<article class="paper-view" data-topic="Potential research direction">
+  <div class="meta">Potential research direction</div>
+  <h2>What slows down inference on an embedded device?</h2>
   <div class="summary">
     <figure>
-      <figcaption>Where my experience meets the lab’s research</figcaption>
-      <svg viewBox="0 0 420 222" role="img" aria-label="Embedded workload testing and memory-system design meet in an experiment on data reuse and deadlines.">
+      <figcaption>Two parts of processing a camera frame</figcaption>
+      <svg viewBox="0 0 420 222" role="img" aria-label="Producing a prediction involves both moving data from memory and running calculations.">
         <g fill="#a0d6b6"><rect x="3" y="5" width="197" height="87" rx="5"/><rect x="220" y="5" width="197" height="87" rx="5"/></g>
         <path class="pulse" d="M101 92V116H210V142M318 92V116H210"/>
         <rect x="43" y="142" width="334" height="74" rx="5" fill="#ffbd91"/>
         <g text-anchor="middle">
-          <text class="ink" x="101" y="31">My experience</text><text class="ink" x="101" y="56">Embedded systems</text><text class="ink" x="101" y="77">and device testing</text>
-          <text class="ink" x="318" y="31">Lab research</text><text class="ink" x="318" y="56">Memory systems</text><text class="ink" x="318" y="77">and scheduling</text>
-          <text class="ink" x="210" y="171">Proposed experiment</text><text class="ink" x="210" y="196">Data reuse under a deadline</text>
+          <text class="ink" x="101" y="31">Data movement</text><text class="ink" x="101" y="56">Read image data</text><text class="ink" x="101" y="77">and model weights</text>
+          <text class="ink" x="318" y="31">Computation</text><text class="ink" x="318" y="56">Run the model’s</text><text class="ink" x="318" y="77">calculations</text>
+          <text class="ink" x="210" y="171">Time to produce a prediction</text><text class="ink" x="210" y="196">Which part limits performance?</text>
         </g>
       </svg>
-      <p class="finding">Measure correct, on-time predictions per joule.</p>
     </figure>
     <div class="copy">
-      <p><b>What I took from the lab’s work</b>SPATEM studies where weights go and when operations run. Tris-GCN moves selected calculations into storage. Both made me ask how much data has to move before a prediction is ready.</p>
-      <p><b>A first experiment I would propose</b>On one device, replay the same inputs at different arrival rates. Compare immediate execution with grouping requests so they can reuse weights. Does the energy saved justify the extra waiting time?</p>
-      <p><b>What I hope to learn</b>If software changes fall short, I would like to learn how to model a larger local memory and test whether it changes that trade-off.</p>
+      <p><b>One question I’d like to explore</b>If a camera sends frames faster than a device can process them, how much time does the processor spend calculating, and how much time does it spend waiting for data?</p>
+      <p><b>A possible starting point</b>I’d start by measuring where the time goes. If the device repeatedly fetches the same model weights, could reusing a local copy help it process more frames?</p>
     </div>
   </div>
-  <div class="related"><strong>Continue</strong><a href="#direction">Proposed research direction</a><a href="#direction-6">SPATEM</a><a href="#direction-7">Tris-GCN</a><a href="#direction-9">Batching experiment</a></div>
 </article>
 </div>
 <p class="reader-hint">Left / right or swipe: change slides. Down: open the first development project.</p>
