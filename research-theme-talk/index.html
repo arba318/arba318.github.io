@@ -54,6 +54,8 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
 .air-sources{display:grid;gap:.35rem;border-top:1px solid var(--line);padding-top:.7rem;margin-top:1rem;font-size:1rem}.air-sources a{width:fit-content}
 /* Research direction shares the paper reader's keyboard and touch navigation. */
 .separate[aria-current]{color:#ffcca7}
+.separate+.separate{margin-top:.25rem;padding-block:.4rem;border-top:0;font-weight:bold}
+@media(max-width:780px){aside .separate{display:block;width:fit-content}}
 #direction .paper-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center}
 #direction .switch-mode{background:var(--ink);color:white}
 #direction .review .copy b{color:var(--ink)}
@@ -170,6 +172,7 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
 </details>
 </nav>
 <a href="#direction" class="separate">Proposed research direction</a>
+<a href="#misc" class="separate">Misc.</a>
 <a class="profile" href="https://arba318.github.io/">My research portfolio</a></aside>
 <main>
 <section class="panel" id="map"><div class="meta">Safe alternate wetting and drying · Sensor calibration · 1 minute</div><h1>How does a distance reading become an irrigation trigger?</h1>
@@ -243,10 +246,11 @@ const panels=[...document.querySelectorAll('.panel:not(#awd):not(#test)')],links
 function current(){let i=0;for(const [n,p] of panels.entries())if(p.getBoundingClientRect().top<=innerHeight*.42)i=n;return i}
 let activePaper='';
 function mark(){
-  const hash='#'+panels[current()].id;
+  const panel=panels[current()];
+  const hash='#'+(panel.dataset.sidebar||panel.id);
   if(hash===activePaper)return;
   activePaper=hash;
-  for(const a of [...links,document.querySelector('.separate')]){
+  for(const a of [...links,...document.querySelectorAll('aside .separate')]){
     if(a.hash!==hash){a.removeAttribute('aria-current');continue}
     a.setAttribute('aria-current','location');
     for(let group=a.closest('details');group;group=group.parentElement.closest('details'))group.open=true;
@@ -856,6 +860,8 @@ function researchDirection(){
   const deck=registerDeck(section,frame,slides.map(s=>s.name),'Research direction',(n)=>{
     select.value=String(n);
     const extra=n>=miscStart,review=n>=talkLength;
+    section.dataset.sidebar=extra?'misc':'direction';
+    mark();
     count.textContent=extra?(n-miscStart+1)+' / '+misc.length:review?(n-talkLength+1)+' / '+lessons.length:(n+1)+' / '+talkLength;
     toggle.textContent=review?'Back to talk':'Basics';
     toggle.title=review?'Return to the related presentation slide':'Review the terms on this slide';
@@ -865,6 +871,7 @@ function researchDirection(){
     if(document.activeElement===prev&&prev.disabled)next.focus({preventScroll:true});
     if(document.activeElement===next&&next.disabled)prev.focus({preventScroll:true});
   });
+  deck.miscStart=miscStart;
   select.onchange=()=>deck.show(select.selectedIndex,true,true);
   toggle.onclick=()=>{
     const n=deck.at;
@@ -950,8 +957,9 @@ addEventListener('keydown',e=>{
 });
 function follow(hash){
   const name=hash.slice(1);
-  if(/^direction-\d+$/.test(name)){
-    decks.get('direction').show(Number(name.slice(10))-1);
+  if(name==='misc'||/^direction-\d+$/.test(name)){
+    const direction=decks.get('direction');
+    direction.show(name==='misc'?direction.miscStart:Number(name.slice(10))-1);
     document.getElementById('direction').scrollIntoView();return;
   }
   if(name==='lora-pm'){decks.get('air-quality').show(1);document.getElementById('air-quality').scrollIntoView();return}
