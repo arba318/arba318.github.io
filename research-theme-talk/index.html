@@ -126,11 +126,66 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
 @media(prefers-reduced-motion:reduce){.bench *{animation:none!important}}
 @media(max-width:1000px){#direction .split{grid-template-columns:1fr}#direction .copy{grid-row:1}#direction .paper-strip{grid-template-columns:1fr auto auto auto;gap:.22rem}#direction select{grid-row:1;grid-column:1/-1;padding-left:0}#direction .count{grid-row:2;font-size:.92rem;margin:0}#direction .paper-strip button{padding:.5rem .38rem;font-size:.88rem}}
 @media print{#direction .paper-strip{display:none}#direction .bench{print-color-adjust:exact;-webkit-print-color-adjust:exact}#direction .options{display:none}#direction .split{grid-template-columns:1fr 1fr}#direction .copy{grid-row:auto}#direction .paper-view h2{font-size:26pt}.bench *{animation:none!important}}
+/* Opening sequence: the short talk stays separate from the paper index. */
+aside .intro-entry{border:0;margin:0 0 .45rem;padding:.55rem .15rem;font:bold 1.17rem Georgia,serif;text-decoration:none;border-bottom:1px solid #56766b}
+aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
+#introduction{padding-block:clamp(.9rem,2.7vh,2rem) 1rem}
+#introduction .paper-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;margin-bottom:clamp(.9rem,3vh,2.6rem)}
+#introduction select{min-width:0;font:inherit;font-weight:bold;color:var(--ink);background:transparent;border:0;padding:.4rem}
+#introduction select:focus-visible{outline:2px solid var(--accent)}
+#introduction .count{font-variant-numeric:tabular-nums;padding-right:.5rem}
+#introduction button:disabled{opacity:.45;cursor:default}
+#introduction .forward{background:var(--ink);color:white}
+#introduction :is(h1,h2){max-width:none;line-height:1.07;text-wrap:balance;margin:.24em 0 .55em}
+#introduction h2{font-size:clamp(2.1rem,3.5vw,4.8rem)}
+#introduction h1{font-size:clamp(2.7rem,4.6vw,6rem);margin-bottom:.25em}
+#introduction .opening{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1.6rem,3.4vw,5rem);min-height:60svh}
+#introduction .opening .lead{margin:.5em 0 1em}
+#introduction .opening dl{margin:.4rem 0 0}
+#introduction dt{font-weight:bold;color:var(--accent);font-size:.87em;border-top:1px solid var(--line);padding-top:.65rem}
+#introduction dd{margin:.12rem 0 .65rem}
+#introduction .summary{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,3vw,4rem);align-items:start}
+#introduction .copy{font-size:clamp(1.08rem,1.38vw,1.7rem);line-height:1.43;text-wrap:pretty}
+#introduction .copy p{margin:0 0 .94em}
+#introduction .copy b{color:var(--accent);display:block;font-size:.89em;margin-bottom:.2em}
+#introduction figure{margin:0;padding:clamp(1rem,1.8vw,2.2rem);background:linear-gradient(135deg,#113c34,#20594c);color:#fffdf4}
+#introduction figcaption{font-size:.92em;color:#cde5d6;margin:0 0 .7em;font-weight:600}
+#introduction svg{width:100%;display:block;font:16px "Trebuchet MS",sans-serif}
+#introduction svg text{fill:#fffdf4}
+#introduction svg .ink{fill:#113c34;font-weight:600}
+#introduction .pulse{stroke:#ffb98d;stroke-width:3;fill:none;stroke-dasharray:7 6;animation:travel 1.7s linear 2}
+#introduction .finding{font:normal clamp(1.24rem,1.74vw,2.3rem)/1.24 Georgia,serif;margin:.6em 0 0;color:#ffe0ba}
+#introduction .related{border-top:1px solid var(--line);margin-top:clamp(.9rem,2.4vh,2rem);padding-top:.7rem;display:flex;gap:.5rem 1.3rem;align-items:baseline;flex-wrap:wrap;font-size:.95em}
+#introduction .related strong{color:var(--accent)}
+#introduction .bench .meter{margin:1.25em 0}
+#introduction .bench li{padding:.72em 0}
+#introduction .opening figure{background:radial-gradient(ellipse at 76% 30%,#296856,transparent 75%),#113c34}
+@media screen and (min-width:1001px) and (max-height:820px){
+  #introduction{padding-block:.8rem .5rem}
+  #introduction .paper-strip{margin-bottom:.8rem;padding-bottom:.5rem}
+  #introduction .opening .lead{font-size:1.24rem;margin:.4em 0 .75em}
+  #introduction h1{font-size:clamp(2.65rem,4vw,3.5rem)}
+  #introduction dl{line-height:1.38}
+  #introduction dt{padding-top:.4rem}
+  #introduction dd{margin-bottom:.45rem}
+  #introduction .related{margin-top:.7rem}
+  #introduction .copy p:last-child{margin-bottom:0}
+}
+@media(max-width:1000px){
+  #introduction :is(.opening,.summary){grid-template-columns:1fr;gap:1.2rem}
+  #introduction .opening{min-height:0}
+  #introduction .paper-strip{grid-template-columns:1fr auto auto}
+  #introduction select{grid-column:1/-1;grid-row:1;padding-left:0}
+  #introduction figure{max-width:38rem}
+}
+@media(prefers-reduced-motion:reduce){#introduction .pulse{animation:none}}
+@media print{#introduction .paper-strip{display:none}#introduction figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}#introduction .paper-view{break-inside:avoid}#introduction .opening{min-height:0}}
 </style></head><body>
 <aside><div class="name">Apple Rose<br>Alce</div><p class="role">Embedded control &amp; edge inference</p>
+<a href="#introduction" class="separate intro-entry">Introduction</a>
 <button class="menu-switch" aria-controls="papers" aria-expanded="false">Papers (23) · Topics (22)</button>
 <nav id="papers" aria-label="Research papers">
-<details class="paper-family" open><summary>Development <small>17 topics</small></summary>
+<details class="paper-family"><summary>Development <small>17 topics</small></summary>
 <details class="paper-group" open><summary>Embedded control &amp; automation <small>4</small></summary>
 <a href="#map">Safe AWD irrigation</a>
 <a href="#solar-dryer">Solar fish dryer</a>
@@ -175,6 +230,189 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
 <a href="#misc" class="separate">Misc.</a>
 <a class="profile" href="https://arba318.github.io/">My research portfolio</a></aside>
 <main>
+<section class="panel" id="introduction">
+<div class="paper-strip" role="group" aria-label="Introduction slides">
+  <span class="count"></span>
+  <select aria-label="Introduction topic"></select>
+  <button class="view-choice" type="button">Previous</button>
+  <button class="view-choice forward" type="button">Next</button>
+</div>
+<div class="paper-frame">
+<article class="paper-view" data-topic="Background">
+  <div class="opening">
+    <div>
+      <div class="meta">Embedded systems and edge computing</div>
+      <h1>Apple Rose Buhisan Alce</h1>
+      <p class="lead">I work on embedded systems that turn sensor readings into control decisions and run AI models on local devices.</p>
+      <dl>
+        <dt>Doctoral studies since 2025</dt>
+        <dd>Artificial Intelligence of Things, TIGP<br>Academia Sinica and National Taiwan University</dd>
+        <dt>Faculty member, 2020–2025</dt>
+        <dd>Mindanao State University – Iligan Institute of Technology (MSU-IIT), Philippines</dd>
+        <dt>Education at MSU-IIT</dt>
+        <dd>MS in Computer Applications<br>BS in Electronics and Computer Technology, major in Embedded Systems</dd>
+      </dl>
+    </div>
+    <figure>
+      <figcaption>From a physical signal to a local decision</figcaption>
+      <svg viewBox="0 0 420 248" role="img" aria-label="An input signal reaches a controller. The controller can apply a rule or run a model, then send a command or a prediction.">
+        <defs><pattern id="board-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff25"/></pattern></defs>
+        <rect width="420" height="248" fill="url(#board-grid)"/>
+        <g fill="none" stroke="#93cdb4" stroke-width="2">
+          <path d="M0 124H16L26 98 42 155 55 77 70 142 83 124H134"/>
+          <path d="M2 181H70L98 153H132 M80 194H90L117 167H132 M40 62H87L113 88H132 M112 11V36L165 89 M210 12V72 M227 178V215L253 241 M192 176V205L158 239 M268 184H335L374 223H420"/>
+          <path d="M271 105H310V53H418M271 143H310V190H418"/>
+        </g>
+        <path class="pulse" d="M83 124H136 M271 105H310V53H418 M271 143H310V190H418"/>
+        <rect x="130" y="68" width="144" height="112" rx="10" fill="#123b35" stroke="#9bceac" stroke-width="10" stroke-dasharray="5 7"/>
+        <rect x="136" y="74" width="132" height="100" rx="4" fill="#b2dcc4"/>
+        <g text-anchor="middle"><text x="202" y="116" class="ink">Embedded</text><text x="202" y="138" class="ink">processor</text>
+        <text x="55" y="46">Sensor</text><text x="364" y="40">Command</text><text x="364" y="178">Prediction</text></g>
+        <g fill="#ffbd91"><circle cx="83" cy="124" r="4"/><circle cx="412" cy="53" r="5"/><circle cx="412" cy="190" r="5"/></g>
+      </svg>
+      <p class="finding">How much work can a device do on time with the memory and power it has?</p>
+    </figure>
+  </div>
+</article>
+<article class="paper-view" data-topic="Embedded control">
+  <div class="meta">Embedded control and automation</div>
+  <h2>Where does the irrigation decision happen?</h2>
+  <div class="summary">
+    <figure>
+      <figcaption>Safe AWD: control and reporting paths</figcaption>
+      <svg viewBox="0 0 430 247" role="img" aria-label="An ultrasonic sensor feeds the Mega. The Mega sends a LoRa trigger to the Uno, which drives the pump relay. Both boards send status to a Raspberry Pi.">
+        <g fill="#a0d6b6"><rect x="4" y="68" width="158" height="63" rx="4"/><rect x="268" y="68" width="158" height="63" rx="4"/></g>
+        <path class="pulse" d="M83 31V66 M162 99H259 M347 68V34"/>
+        <path fill="#ffbd91" d="M77 58h12l-6 10z M258 93v12l10-6z M341 39h12l-6-10z"/>
+        <path d="M83 131V201H126 M347 131V201H304" stroke="#99d6c4" stroke-dasharray="4 5" stroke-width="2" fill="none"/>
+        <rect x="126" y="177" width="178" height="60" rx="4" fill="#ffbd91"/>
+        <g text-anchor="middle"><text x="83" y="22">Ultrasonic sensor</text><text x="347" y="22">Pump relay</text>
+        <text class="ink" x="83" y="93">Arduino Mega</text><text class="ink" x="83" y="115">Crop-stage rule</text>
+        <text class="ink" x="347" y="93">Arduino Uno</text><text class="ink" x="347" y="115">Relay command</text>
+        <text x="215" y="87">LoRa</text><text x="215" y="155">Status from both nodes</text>
+        <text class="ink" x="215" y="202">Raspberry Pi 4</text><text class="ink" x="215" y="224">Receive and log</text></g>
+      </svg>
+      <p class="finding">The field controller makes the decision. The Pi records it.</p>
+    </figure>
+    <div class="copy">
+      <p><b>My contribution</b>I led the safe alternate wetting and drying (AWD) project and implemented the scheduling logic. The controller converts distance to water level and checks the crop stage before sending a pump command.</p>
+      <p><b>What the test established</b>The receiver logged the expected pump states for two staged inputs. The test left one question open: did water reach the field before the level fell below the safe limit?</p>
+      <p><b>Related control systems</b>The solar dryer tracked weight and sent alerts. The room-energy system linked meter readings and prepaid credit to relay control.</p>
+    </div>
+  </div>
+  <div class="related"><strong>Project details</strong><a href="#awd">AWD control logic</a><a href="#test">Pump test</a><a href="#solar-dryer">Solar dryer</a><a href="#energy-billing">Energy monitoring</a></div>
+</article>
+<article class="paper-view" data-topic="Sensors and telemetry">
+  <div class="meta">Distributed sensing and wireless communication</div>
+  <h2>Which readings reach the dashboard?</h2>
+  <div class="summary">
+    <figure class="bench">
+      <figcaption>Geo-Goat: share of scheduled updates received</figcaption>
+      <div class="meter"><span>Beside the gateway</span><strong>61.7%</strong><div><i style="width:61.7%"></i></div></div>
+      <div class="meter"><span>30 metres</span><strong>42.0%</strong><div><i style="width:42%"></i></div></div>
+      <div class="meter hot"><span>100 metres</span><strong>25.9%</strong><div><i style="width:25.9%"></i></div></div>
+      <p class="finding">Even beside the gateway, 38.3% of scheduled updates were missing.</p>
+    </figure>
+    <div class="copy">
+      <p><b>Architecture across the air-quality studies</b>Distributed nodes measure local conditions. A low-power radio carries readings to a central receiver. In the particulate monitoring study, LoRa carries the sensor’s PM2.5 estimate for cloud display.</p>
+      <p><b>What the Geo-Goat team measured</b>We compared received updates with scheduled updates over 80 minutes at each distance. A missing record could reflect a missed sensor reading, a failed transmission or a storage problem.</p>
+      <p><b>How I would isolate the loss</b>Give every scheduled sample an ID and compare the records at each step, from acquisition to storage.</p>
+    </div>
+  </div>
+  <div class="related"><strong>Project details</strong><a href="#air-quality">Air-quality network</a><a href="#lora-pm">PM2.5 and LoRa</a><a href="#radio">Geo-Goat</a><a href="#esp32-sound">ESP32 acquisition</a></div>
+</article>
+<article class="paper-view" data-topic="Vision and edge inference">
+  <div class="meta">Computer vision on embedded devices</div>
+  <h2>What happens between a frame and a decision?</h2>
+  <div class="summary">
+    <figure class="bench">
+      <figcaption>My.BoardHub on Raspberry Pi 5</figcaption>
+      <ol class="sequence">
+        <li style="--step:0">The camera supplies a 480p frame.</li>
+        <li style="--step:1">MTCNN finds the face in the frame.</li>
+        <li style="--step:2">Inception-ResNet-V1 extracts a numerical description for recognition.</li>
+      </ol>
+      <div class="row"><span>Reported recognition F1</span><strong>94.28%</strong></div>
+      <div class="row"><span>Reported throughput</span><strong>7.6 frames/s</strong></div>
+    </figure>
+    <div class="copy">
+      <p><b>Different tasks need different features</b>In our wearable letter recognition study, MediaPipe located hand landmarks. A lightweight classifier used their positions to predict an isolated letter on a Raspberry Pi.</p>
+      <p><b>Detection and measurement</b>The river monitoring team ran a YOLO detector on a Jetson Orin Nano. Gauge observations formed a time series for a ten-minute forecast.</p>
+      <p><b>What I want to measure next</b>How much time does each stage spend on computation, and how much does it spend waiting for data?</p>
+    </div>
+  </div>
+  <div class="related"><strong>Project details</strong><a href="#boardhub">My.BoardHub</a><a href="#asl">Wearable recognition</a><a href="#jetson-river">River monitoring</a><a href="#yolo-benchmark">YOLO benchmark</a></div>
+</article>
+<article class="paper-view" data-topic="Evidence and evaluation">
+  <div class="meta">Literature reviews and system evaluation</div>
+  <h2>How far did the evidence go beyond the model?</h2>
+  <div class="summary">
+    <figure class="bench">
+      <figcaption>Bell-pepper monitoring review manuscript, 61 studies</figcaption>
+      <div class="meter"><span>Model only</span><strong>55</strong><div><i style="width:90.16%"></i></div></div>
+      <div class="meter"><span>Laboratory prototype</span><strong>3</strong><div><i style="width:4.92%"></i></div></div>
+      <div class="meter hot"><span>Pilot field deployment</span><strong>3</strong><div><i style="width:4.92%"></i></div></div>
+      <p class="finding">Only six studies reported a prototype or pilot deployment.</p>
+    </figure>
+    <div class="copy">
+      <p><b>How we compared studies</b>We grouped the evidence by what researchers tested. Model evaluation shows how predictions compare with labels. A prototype also lets us measure execution on a device.</p>
+      <p><b>A similar question in accessibility</b>Our team combined automated checks with manual inspection of 27 Philippine government websites. I contributed to the investigation. Passing a check does not establish that a user can finish a transaction.</p>
+      <p><b>What this means for edge AI</b>I want to test whether correct predictions arrive on time under a realistic workload.</p>
+    </div>
+  </div>
+  <div class="related"><strong>Project details</strong><a href="#pepper-review">Evidence review</a><a href="#accessibility">Accessibility audit</a><a href="#pedestrian-review">Pedestrian safety</a><a href="#tungro-review">Rice tungro review</a></div>
+</article>
+<article class="paper-view" data-topic="My research interests">
+  <div class="meta">From application development to computer architecture</div>
+  <h2>What limits a device as inference demand grows?</h2>
+  <div class="summary">
+    <figure class="bench">
+      <figcaption>How I have approached embedded systems</figcaption>
+      <ol class="sequence">
+        <li style="--step:0">Define the task and its constraints.</li>
+        <li style="--step:1">Review the available technology.</li>
+        <li style="--step:2">Build a prototype and integrate its components.</li>
+        <li style="--step:3">Test it in simulation or deployment.</li>
+      </ol>
+      <p class="finding">So far, I have treated the hardware architecture as a design constraint.</p>
+    </figure>
+    <div class="copy">
+      <p><b>What I learned through integration</b>Most of my research has been at the application level. Working with microcontrollers taught me how to divide tasks among devices and make the parts work together within limited resources.</p>
+      <p><b>What I still want to understand</b>When a device falls behind, is the processor busy calculating, or is it waiting for data? I want to learn how to tell the difference before choosing what to optimize.</p>
+      <p><b>My direction</b>I want to study when a better software schedule is enough and when changing the memory architecture would make a measurable difference.</p>
+    </div>
+  </div>
+  <div class="related"><strong>Worked examples</strong><a href="#direction-2">Reusing weights</a><a href="#direction-3">Locating a bottleneck</a><a href="#direction-4">Memory versus compute</a></div>
+</article>
+<article class="paper-view" data-topic="Overlap with Prof. Cheng’s lab">
+  <div class="meta">Research fit with Prof. Hsiang-Yun Cheng’s lab</div>
+  <h2>Can memory reuse help meet deadlines?</h2>
+  <div class="summary">
+    <figure>
+      <figcaption>Where my experience meets the lab’s research</figcaption>
+      <svg viewBox="0 0 420 222" role="img" aria-label="Embedded workload testing and memory-system design meet in an experiment on data reuse and deadlines.">
+        <g fill="#a0d6b6"><rect x="3" y="5" width="197" height="87" rx="5"/><rect x="220" y="5" width="197" height="87" rx="5"/></g>
+        <path class="pulse" d="M101 92V116H210V142M318 92V116H210"/>
+        <rect x="43" y="142" width="334" height="74" rx="5" fill="#ffbd91"/>
+        <g text-anchor="middle">
+          <text class="ink" x="101" y="31">My experience</text><text class="ink" x="101" y="56">Embedded systems</text><text class="ink" x="101" y="77">and device testing</text>
+          <text class="ink" x="318" y="31">Lab research</text><text class="ink" x="318" y="56">Memory systems</text><text class="ink" x="318" y="77">and scheduling</text>
+          <text class="ink" x="210" y="171">Proposed experiment</text><text class="ink" x="210" y="196">Data reuse under a deadline</text>
+        </g>
+      </svg>
+      <p class="finding">Measure correct, on-time predictions per joule.</p>
+    </figure>
+    <div class="copy">
+      <p><b>What I took from the lab’s work</b>SPATEM studies where weights go and when operations run. Tris-GCN moves selected calculations into storage. Both made me ask how much data has to move before a prediction is ready.</p>
+      <p><b>A first experiment I would propose</b>On one device, replay the same inputs at different arrival rates. Compare immediate execution with grouping requests so they can reuse weights. Does the energy saved justify the extra waiting time?</p>
+      <p><b>What I hope to learn</b>If software changes fall short, I would like to learn how to model a larger local memory and test whether it changes that trade-off.</p>
+    </div>
+  </div>
+  <div class="related"><strong>Continue</strong><a href="#direction">Proposed research direction</a><a href="#direction-6">SPATEM</a><a href="#direction-7">Tris-GCN</a><a href="#direction-9">Batching experiment</a></div>
+</article>
+</div>
+<p class="reader-hint">Left / right or swipe: change slides. Down: open the first development project.</p>
+</section>
 <section class="panel" id="map"><div class="meta">Safe alternate wetting and drying · Sensor calibration · 1 minute</div><h1>How does a distance reading become an irrigation trigger?</h1>
 <p class="lead">An ultrasonic sensor looks down a perforated tube in the rice paddy. As the water falls, its distance from the sensor increases. The controller needs the water level relative to the soil surface.</p>
 <figure><div class="demo">
@@ -880,6 +1118,27 @@ function researchDirection(){
   prev.onclick=()=>deck.show(deck.at-1,true,true);
   next.onclick=()=>deck.show(deck.at+1,true,true);
 }
+function introduction(){
+  const section=document.getElementById('introduction');
+  const frame=section.querySelector('.paper-frame'),select=section.querySelector('select');
+  const [prev,next]=section.querySelectorAll('.view-choice');
+  const count=section.querySelector('.count');
+  const labels=Array.from(frame.children,(view,i)=>{
+    view.id='introduction-'+(i+1);
+    select.add(new Option(view.dataset.topic,i));
+    return view.dataset.topic;
+  });
+  const deck=registerDeck(section,frame,labels,'Introduction',n=>{
+    count.textContent=(n+1)+' / '+labels.length;
+    select.value=String(n);
+    prev.disabled=n===0;
+    next.textContent=n===labels.length-1?'Research direction':'Next';
+  });
+  select.onchange=()=>deck.show(select.selectedIndex,true,true);
+  prev.onclick=()=>deck.show(deck.at-1,true,true);
+  next.onclick=()=>deck.at===labels.length-1?navigate('#direction'):deck.show(deck.at+1,true,true);
+}
+introduction();
 researchDirection();
 for(const link of links){
   const id=link.hash.slice(1),section=document.getElementById(id),title=link.textContent;
@@ -934,7 +1193,7 @@ function registerDeck(section,frame,labels,title,updateControls){
     views.forEach((v,i)=>{v.hidden=i!==n});
     updateControls(n);
     if(fromUser&&prev!==n){
-      if(id==='direction')history.replaceState(null,'',n?'#'+views[n].id:'#direction');
+      if(id==='direction'||id==='introduction')history.replaceState(null,'','#'+(n?views[n].id:id));
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)views[n].animate([{transform:'translateX('+(n>prev?'10%':'-10%')+')',opacity:.35},{transform:'translateX(0)',opacity:1}],{duration:250,easing:'ease-out'});
       live.textContent=title+', '+labels[n]+', '+(n+1)+' of '+views.length;
       if(align)section.scrollIntoView({block:'start'});
@@ -957,6 +1216,10 @@ addEventListener('keydown',e=>{
 });
 function follow(hash){
   const name=hash.slice(1);
+  if(/^introduction-\d+$/.test(name)){
+    decks.get('introduction').show(Number(name.split('-')[1])-1);
+    document.getElementById('introduction').scrollIntoView();return;
+  }
   if(name==='misc'||/^direction-\d+$/.test(name)){
     const direction=decks.get('direction');
     direction.show(name==='misc'?direction.miscStart:Number(name.slice(10))-1);
