@@ -41,39 +41,67 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
   }
   @media (max-width:1119px) {.paper-strip strong {flex-basis:100%}}
 }
+#papers details{padding:0;border:0}
+#papers summary{cursor:pointer;line-height:1.32;padding:.62rem .15rem}
+#papers summary::marker{color:#aac9b9}
+#papers summary:focus-visible{outline-offset:-2px;outline-color:#ffb28b}
+#papers summary small{font:500 .8rem/1.2 "Avenir Next",sans-serif;color:#c4dacc;font-variant-numeric:tabular-nums}
+#papers .paper-family{border-bottom:1px solid #56766b}
+#papers .paper-family>summary{font:bold 1.17rem Georgia,serif}
+#papers .paper-group{margin-left:.55rem}
+#papers .paper-group>summary{font-size:.95rem;color:#d3e8d8}
+#papers .paper-group>a{margin-left:.6rem;white-space:normal;font-size:.94rem;line-height:1.38}
 </style></head><body>
 <aside><div class="name">Apple Rose<br>Alce</div><p class="role">Embedded control &amp; edge inference</p>
 <button class="menu-switch" aria-controls="papers" aria-expanded="false">Papers (29)</button>
 <nav id="papers" aria-label="Research papers">
-<a href="#map">Safe AWD irrigation</a>
-<a href="#radio">Geo-Goat telemetry</a>
-<a href="#edge">AvianTech bird recognition</a>
-<a href="#campus-noise">Campus noise · 91-hour forecast</a>
-<a href="#swips">SWiPS pedestrian warnings</a>
+<details class="paper-family"><summary>Review <small>7</small></summary>
+<details class="paper-group"><summary>Literature reviews <small>5</small></summary>
+<a href="#co2-review">CO₂ monitoring review</a>
 <a href="#birdnet">BirdNET evidence review</a>
-<a href="#yolo-benchmark">YOLO water-level benchmark</a>
-<a href="#esp32-sound">ESP32 sound acquisition</a>
-<a href="#lora-pm">LoRa particulate sensing</a>
-<a href="#boardhub">My.BoardHub recognition</a>
 <a href="#pedestrian-review">Pedestrian safety review</a>
-<a href="#accessibility">E-government accessibility</a>
-<a href="#reverse-vending">Reverse vending machine</a>
-<a href="#air-quality">University air-quality network</a>
-<a href="#solar-dryer">Solar fish dryer</a>
-<a href="#smart-city">Smart-city case studies</a>
-<a href="#bantaydagat">BantayDagat weather station</a>
-<a href="#calamansi">Calamansi symptom screening</a>
 <a href="#pepper-review">Bell-pepper evidence review</a>
-<a href="#rice-tungro">Rice tungro · MobileNetV3</a>
+<a href="#tungro-review">Rice tungro evidence review</a>
+</details>
+<details class="paper-group"><summary>Audits &amp; case studies <small>2</small></summary>
+<a href="#accessibility">E-government accessibility</a>
+<a href="#smart-city">Smart-city case studies</a>
+</details>
+</details>
+<details class="paper-family" open><summary>Development <small>22</small></summary>
+<details class="paper-group" open><summary>Embedded control &amp; automation <small>4</small></summary>
+<a href="#map">Safe AWD irrigation</a>
+<a href="#solar-dryer">Solar fish dryer</a>
 <a href="#energy-billing">Room-level energy and billing</a>
+<a href="#reverse-vending">Reverse vending machine</a>
+</details>
+<details class="paper-group"><summary>Sensors &amp; wireless telemetry <small>5</small></summary>
+<a href="#radio">Geo-Goat telemetry</a>
+<a href="#lora-pm">LoRa particulate sensing</a>
+<a href="#air-quality">University air-quality network</a>
+<a href="#esp32-sound">ESP32 sound acquisition</a>
+<a href="#bantaydagat">BantayDagat weather station</a>
+</details>
+<details class="paper-group"><summary>Vision &amp; acoustic recognition <small>6</small></summary>
+<a href="#edge">AvianTech bird recognition</a>
+<a href="#boardhub">My.BoardHub recognition</a>
+<a href="#calamansi">Calamansi symptom screening</a>
+<a href="#rice-tungro">Rice tungro · MobileNetV3</a>
+<a href="#banana-uav">UAV banana segmentation</a>
+<a href="#asl">Wearable ASL recognition</a>
+</details>
+<details class="paper-group"><summary>Environmental modeling &amp; forecasting <small>4</small></summary>
+<a href="#campus-noise">Campus noise · 91-hour forecast</a>
+<a href="#noise-seven-day">Campus noise · 7-day forecast</a>
+<a href="#yolo-benchmark">YOLO water-level benchmark</a>
+<a href="#jetson-river">Jetson river monitoring</a>
+</details>
+<details class="paper-group"><summary>Applications &amp; design studies <small>3</small></summary>
 <a href="#financial-planning">Financial planning system</a>
 <a href="#treon">TREON virtual try-on</a>
-<a href="#tungro-review">Rice tungro evidence review</a>
-<a href="#asl">Wearable ASL recognition</a>
-<a href="#co2-review">CO₂ monitoring review</a>
-<a href="#jetson-river">Jetson river monitoring</a>
-<a href="#banana-uav">UAV banana segmentation</a>
-<a href="#noise-seven-day">Campus noise · 7-day forecast</a>
+<a href="#swips">SWiPS warning system · design</a>
+</details>
+</details>
 </nav>
 <a href="#direction" class="separate">Proposed research direction</a>
 <a class="profile" href="https://arba318.github.io/">My research portfolio</a></aside>
@@ -157,7 +185,17 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
 <script>
 const panels=[...document.querySelectorAll('.panel:not(#awd):not(#test)')],links=[...document.querySelectorAll('nav a')];
 function current(){let i=0;for(const [n,p] of panels.entries())if(p.getBoundingClientRect().top<=innerHeight*.42)i=n;return i}
-function mark(){const id=panels[current()].id;const hash='#'+(['awd','test'].includes(id)?'map':id);for(const a of [...links,document.querySelector('.separate')]){if(a.hash===hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
+let activePaper='';
+function mark(){
+  const hash='#'+panels[current()].id;
+  if(hash===activePaper)return;
+  activePaper=hash;
+  for(const a of [...links,document.querySelector('.separate')]){
+    if(a.hash!==hash){a.removeAttribute('aria-current');continue}
+    a.setAttribute('aria-current','location');
+    for(let group=a.closest('details');group;group=group.parentElement.closest('details'))group.open=true;
+  }
+}
 const menuSwitch=document.querySelector('.menu-switch'),paperNav=document.getElementById('papers');
 function toggleMenu(open){paperNav.classList.toggle('open',open);menuSwitch.setAttribute('aria-expanded',String(open))}
 menuSwitch.addEventListener('click',()=>toggleMenu(!paperNav.classList.contains('open')));
