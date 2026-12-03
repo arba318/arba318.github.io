@@ -139,11 +139,21 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
 #introduction :is(h1,h2){max-width:none;line-height:1.07;text-wrap:balance;margin:.24em 0 .55em}
 #introduction h2{font-size:clamp(2.1rem,3.5vw,4.8rem)}
 #introduction h1{font-size:clamp(2.7rem,4.6vw,6rem);margin-bottom:.25em}
-#introduction .opening{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1.6rem,3.4vw,5rem);min-height:60svh}
-#introduction .opening .lead{margin:.5em 0 1em}
-#introduction .opening dl{margin:.4rem 0 0}
-#introduction dt{font-weight:bold;color:var(--accent);font-size:.87em;border-top:1px solid var(--line);padding-top:.65rem}
-#introduction dd{margin:.12rem 0 .65rem}
+#introduction .opening .lead{max-width:82ch;margin:.55em 0 1.2em;line-height:1.43;text-wrap:pretty}
+#introduction :is(.background-columns,.control-studies){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.6vh,2.2rem) clamp(1.5rem,3.4vw,4.4rem);font-size:clamp(1.05rem,1.35vw,1.65rem);line-height:1.42}
+#introduction :is(.background-columns,.control-studies)>div{border-top:2px solid var(--line);padding-top:.55rem}
+#introduction .background-columns h2{font-size:clamp(1.85rem,2.45vw,3.2rem);margin:0 0 .5em}
+#introduction .opening dl{margin:0}
+#introduction .opening dt{font-weight:bold;color:var(--accent)}
+#introduction .opening dd{margin:.12em 0 .85em;text-wrap:pretty}
+#introduction .architecture-line{margin:-.35em 0 1.05em;font-size:clamp(1.1rem,1.55vw,1.9rem);line-height:1.38;text-wrap:pretty}
+#introduction .control-studies{counter-reset:study}
+#introduction .control-studies h3{display:flex;gap:.6em;align-items:baseline;font:normal clamp(1.36rem,1.91vw,2.45rem)/1.17 Georgia,serif;margin:0 0 .4em}
+#introduction .control-studies h3::before{counter-increment:study;content:counter(study,decimal-leading-zero);color:var(--accent);font-size:.77em}
+#introduction .control-studies a{text-decoration-thickness:1px;text-decoration-color:#8da69b}
+#introduction .control-studies a:hover{color:var(--accent)}
+#introduction .control-studies p{margin:.38em 0 0;text-wrap:pretty}
+#introduction .control-studies p:last-child{font-weight:600;color:#30594f;font-size:.93em}
 #introduction .summary{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,3vw,4rem);align-items:start}
 #introduction .copy{font-size:clamp(1.08rem,1.38vw,1.7rem);line-height:1.43;text-wrap:pretty}
 #introduction .copy p{margin:0 0 .94em}
@@ -159,21 +169,18 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
 #introduction .related strong{color:var(--accent)}
 #introduction .bench .meter{margin:1.25em 0}
 #introduction .bench li{padding:.72em 0}
-#introduction .opening figure{background:radial-gradient(ellipse at 76% 30%,#296856,transparent 75%),#113c34}
 @media screen and (min-width:1001px) and (max-height:820px){
   #introduction{padding-block:.8rem .5rem}
   #introduction .paper-strip{margin-bottom:.8rem;padding-bottom:.5rem}
   #introduction .opening .lead{font-size:1.24rem;margin:.4em 0 .75em}
   #introduction h1{font-size:clamp(2.65rem,4vw,3.5rem)}
-  #introduction dl{line-height:1.38}
-  #introduction dt{padding-top:.4rem}
-  #introduction dd{margin-bottom:.45rem}
+  #introduction .opening dd{margin-bottom:.65em}
+  #introduction .control-studies{row-gap:1rem;line-height:1.36}
   #introduction .related{margin-top:.7rem}
   #introduction .copy p:last-child{margin-bottom:0}
 }
 @media(max-width:1000px){
-  #introduction :is(.opening,.summary){grid-template-columns:1fr;gap:1.2rem}
-  #introduction .opening{min-height:0}
+  #introduction :is(.background-columns,.control-studies,.summary){grid-template-columns:1fr;gap:1.2rem}
   #introduction .paper-strip{grid-template-columns:1fr auto auto}
   #introduction select{grid-column:1/-1;grid-row:1;padding-left:0}
   #introduction figure{max-width:38rem}
@@ -240,67 +247,59 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
 <div class="paper-frame">
 <article class="paper-view" data-topic="Background">
   <div class="opening">
-    <div>
-      <div class="meta">Embedded systems and edge computing</div>
-      <h1>Apple Rose Buhisan Alce</h1>
-      <p class="lead">I work on embedded systems that turn sensor readings into control decisions and run AI models on local devices.</p>
-      <dl>
-        <dt>Doctoral studies since 2025</dt>
-        <dd>Artificial Intelligence of Things, TIGP<br>Academia Sinica and National Taiwan University</dd>
-        <dt>Faculty member, 2020–2025</dt>
-        <dd>Mindanao State University – Iligan Institute of Technology (MSU-IIT), Philippines</dd>
-        <dt>Education at MSU-IIT</dt>
-        <dd>MS in Computer Applications<br>BS in Electronics and Computer Technology, major in Embedded Systems</dd>
-      </dl>
+    <h1>Apple Rose Buhisan Alce</h1>
+    <p class="lead">Most of my research focuses on applications of embedded systems. I use microcontrollers and single-board computers to turn sensor readings and images into decisions, such as when to start a pump or whether to accept a container for recycling.</p>
+    <div class="background-columns">
+      <div>
+        <h2>Education</h2>
+        <dl>
+          <dt>PhD in Artificial Intelligence of Things, 2025–present</dt>
+          <dd>Taiwan International Graduate Program (TIGP), Academia Sinica and National Taiwan University</dd>
+          <dt>MS in Computer Applications</dt>
+          <dd>Mindanao State University – Iligan Institute of Technology (MSU-IIT), Philippines</dd>
+          <dt>BS in Electronics and Computer Technology</dt>
+          <dd>Major in Embedded Systems, MSU-IIT</dd>
+        </dl>
+      </div>
+      <div>
+        <h2>Experience</h2>
+        <dl>
+          <dt>Faculty Member, 2020–2025</dt>
+          <dd>MSU-IIT, Philippines</dd>
+          <dt>Additional roles during my faculty appointment</dt>
+          <dd>Community Extensionist, Researcher, and Faculty Assistant (Administration)</dd>
+          <dt>Courses taught</dt>
+          <dd>Digital Techniques, Basic Electronics, and Introduction to C++ Programming</dd>
+        </dl>
+      </div>
     </div>
-    <figure>
-      <figcaption>From a physical signal to a local decision</figcaption>
-      <svg viewBox="0 0 420 248" role="img" aria-label="An input signal reaches a controller. The controller can apply a rule or run a model, then send a command or a prediction.">
-        <defs><pattern id="board-grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff25"/></pattern></defs>
-        <rect width="420" height="248" fill="url(#board-grid)"/>
-        <g fill="none" stroke="#93cdb4" stroke-width="2">
-          <path d="M0 124H16L26 98 42 155 55 77 70 142 83 124H134"/>
-          <path d="M2 181H70L98 153H132 M80 194H90L117 167H132 M40 62H87L113 88H132 M112 11V36L165 89 M210 12V72 M227 178V215L253 241 M192 176V205L158 239 M268 184H335L374 223H420"/>
-          <path d="M271 105H310V53H418M271 143H310V190H418"/>
-        </g>
-        <path class="pulse" d="M83 124H136 M271 105H310V53H418 M271 143H310V190H418"/>
-        <rect x="130" y="68" width="144" height="112" rx="10" fill="#123b35" stroke="#9bceac" stroke-width="10" stroke-dasharray="5 7"/>
-        <rect x="136" y="74" width="132" height="100" rx="4" fill="#b2dcc4"/>
-        <g text-anchor="middle"><text x="202" y="116" class="ink">Embedded</text><text x="202" y="138" class="ink">processor</text>
-        <text x="55" y="46">Sensor</text><text x="364" y="40">Command</text><text x="364" y="178">Prediction</text></g>
-        <g fill="#ffbd91"><circle cx="83" cy="124" r="4"/><circle cx="412" cy="53" r="5"/><circle cx="412" cy="190" r="5"/></g>
-      </svg>
-      <p class="finding">How much work can a device do on time with the memory and power it has?</p>
-    </figure>
   </div>
 </article>
-<article class="paper-view" data-topic="Embedded control">
-  <div class="meta">Embedded control and automation</div>
-  <h2>Where does the irrigation decision happen?</h2>
-  <div class="summary">
-    <figure>
-      <figcaption>Safe AWD: control and reporting paths</figcaption>
-      <svg viewBox="0 0 430 247" role="img" aria-label="An ultrasonic sensor feeds the Mega. The Mega sends a LoRa trigger to the Uno, which drives the pump relay. Both boards send status to a Raspberry Pi.">
-        <g fill="#a0d6b6"><rect x="4" y="68" width="158" height="63" rx="4"/><rect x="268" y="68" width="158" height="63" rx="4"/></g>
-        <path class="pulse" d="M83 31V66 M162 99H259 M347 68V34"/>
-        <path fill="#ffbd91" d="M77 58h12l-6 10z M258 93v12l10-6z M341 39h12l-6-10z"/>
-        <path d="M83 131V201H126 M347 131V201H304" stroke="#99d6c4" stroke-dasharray="4 5" stroke-width="2" fill="none"/>
-        <rect x="126" y="177" width="178" height="60" rx="4" fill="#ffbd91"/>
-        <g text-anchor="middle"><text x="83" y="22">Ultrasonic sensor</text><text x="347" y="22">Pump relay</text>
-        <text class="ink" x="83" y="93">Arduino Mega</text><text class="ink" x="83" y="115">Crop-stage rule</text>
-        <text class="ink" x="347" y="93">Arduino Uno</text><text class="ink" x="347" y="115">Relay command</text>
-        <text x="215" y="87">LoRa</text><text x="215" y="155">Status from both nodes</text>
-        <text class="ink" x="215" y="202">Raspberry Pi 4</text><text class="ink" x="215" y="224">Receive and log</text></g>
-      </svg>
-      <p class="finding">The field controller makes the decision. The Pi records it.</p>
-    </figure>
-    <div class="copy">
-      <p><b>My contribution</b>I led the safe alternate wetting and drying (AWD) project and implemented the scheduling logic. The controller converts distance to water level and checks the crop stage before sending a pump command.</p>
-      <p><b>What the test established</b>The receiver logged the expected pump states for two staged inputs. The test left one question open: did water reach the field before the level fell below the safe limit?</p>
-      <p><b>Related control systems</b>The solar dryer tracked weight and sent alerts. The room-energy system linked meter readings and prepaid credit to relay control.</p>
+<article class="paper-view" data-topic="Embedded control and automation">
+  <h2>Embedded control and automation</h2>
+  <p class="architecture-line">Each device processes sensor data locally to trigger an action or report a result.</p>
+  <div class="control-studies">
+    <div>
+      <h3><a href="#awd">Safe AWD irrigation</a></h3>
+      <p>I implemented safe alternate wetting and drying (AWD) rules on an Arduino Mega. It checks the water level and crop stage, then sends a LoRa command to an Arduino Uno that switches the pump relay.</p>
+      <p>The Raspberry Pi 4 receives and logs status from both nodes.</p>
+    </div>
+    <div>
+      <h3><a href="#solar-dryer">Solar fish dryer</a></h3>
+      <p>An Arduino and ESP32 monitor temperature, humidity, and fish weight. The system logs readings online and sends SMS alerts so operators can track drying remotely.</p>
+      <p>Two batches reached their target weights in 4&nbsp;h&nbsp;9&nbsp;min and 4&nbsp;h&nbsp;46&nbsp;min.</p>
+    </div>
+    <div>
+      <h3><a href="#energy-billing">Room-level energy and billing</a></h3>
+      <p>An ESP32 reads a PZEM-004T V3.0 energy meter, tracks prepaid credit locally, and controls a relay. It sends readings to the billing system over MQTT.</p>
+      <p>Mean energy error was 0.30% against a reference meter at a 400 W resistive load.</p>
+    </div>
+    <div>
+      <h3><a href="#reverse-vending">Reverse vending machine</a></h3>
+      <p>A Raspberry Pi runs YOLOv5 on camera images to distinguish plastic bottles from aluminum cans. A load cell checks whether the container is light enough to accept.</p>
+      <p>Tests averaged 1.4 seconds per bottle and 1.5 seconds per can.</p>
     </div>
   </div>
-  <div class="related"><strong>Project details</strong><a href="#awd">AWD control logic</a><a href="#test">Pump test</a><a href="#solar-dryer">Solar dryer</a><a href="#energy-billing">Energy monitoring</a></div>
 </article>
 <article class="paper-view" data-topic="Sensors and telemetry">
   <div class="meta">Distributed sensing and wireless communication</div>
