@@ -343,19 +343,19 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
     <div>
       <h3><a href="#boardhub">My.BoardHub</a></h3>
       <p><b>Core idea:</b> Recognize registered residents on a Raspberry Pi 5.</p>
-      <p><b>Architecture:</b> MTCNN locates faces. Inception-ResNet-V1 converts each face into a vector for comparison with enrolled faces.</p>
+      <p><b>Architecture:</b> MTCNN, a three-stage detector, locates faces. Inception-ResNet-V1, a neural network, encodes each face as a feature vector for matching.</p>
       <p class="observation">Three-day mean F1: 94.28%. Speed: 7.6 frames/s at 480p. Slight overfitting remained after we increased training images from two to six per resident.</p>
     </div>
     <div>
       <h3><a href="#asl">Wearable letter recognition</a></h3>
       <p><b>Core idea:</b> Recognize individual American Sign Language letters from hand positions.</p>
-      <p><b>Architecture:</b> A head-mounted camera captures the hand. MediaPipe locates landmarks, and a lightweight classifier on a Raspberry Pi uses their positions to predict a letter.</p>
+      <p><b>Architecture:</b> MediaPipe, a vision toolkit, locates hand landmarks in head-mounted camera images. A Raspberry Pi classifier uses them to predict a letter.</p>
       <p class="observation">The team reported 90% accuracy during deployment.</p>
     </div>
     <div>
       <h3><a href="#jetson-river">River-level monitoring</a></h3>
       <p><b>Core idea:</b> Read a river gauge from camera images and forecast the water level ten minutes ahead.</p>
-      <p><b>Architecture:</b> A Jetson Orin Nano runs YOLO on gauge images. A database stores the readings in time order. A SARIMA model uses the history to generate a forecast.</p>
+      <p><b>Architecture:</b> A Jetson Orin Nano runs YOLO on gauge images. SARIMA, a seasonal forecasting model, uses patterns in stored readings to predict water levels.</p>
     </div>
     <div>
       <h3><a href="#yolo-benchmark">YOLO water-level benchmark</a></h3>
