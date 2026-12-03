@@ -52,6 +52,60 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
 #papers .paper-group>summary{font-size:.95rem;color:#d3e8d8}
 #papers .paper-group>a{margin-left:.6rem;white-space:normal;font-size:.94rem;line-height:1.38}
 .air-sources{display:grid;gap:.35rem;border-top:1px solid var(--line);padding-top:.7rem;margin-top:1rem;font-size:1rem}.air-sources a{width:fit-content}
+/* Research direction shares the paper reader's keyboard and touch navigation. */
+.separate[aria-current]{color:#ffcca7}
+#direction .paper-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center}
+#direction select{font:inherit;color:var(--ink);background:var(--paper);border:0;min-width:0;width:100%;font-weight:bold;padding:.45rem}
+#direction .count{font-variant-numeric:tabular-nums;margin-right:.5rem}
+#direction button:disabled{opacity:.45;cursor:default}
+#direction .paper-view h2{max-width:none;font-size:clamp(2rem,3.5vw,4.8rem);margin:.3em 0 .55em}
+#direction .split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,4rem);align-items:start}
+#direction .copy{font-size:clamp(1.08rem,1.36vw,1.65rem);line-height:1.44;text-wrap:pretty}
+#direction .copy p{margin:0 0 1em}
+#direction .copy b{display:block;color:var(--accent);font-size:.88em;margin-bottom:.2rem}
+#direction figure{margin:0}
+#direction .bench{background:linear-gradient(125deg,#123b35,#205749);color:#fffcef;padding:clamp(1rem,2vw,2.3rem);font-size:clamp(1rem,1.2vw,1.42rem);font-variant-numeric:tabular-nums}
+.bench figcaption{margin:0 0 1em;color:#cce5d4;font-weight:bold;font-size:.9em}
+.bench .meter{display:grid;grid-template-columns:1fr auto;gap:.28rem;margin:.75em 0}
+.bench .meter div{grid-column:1/-1;background:#ffffff21;height:.65em}
+.bench .meter i{display:block;background:#a0d6b6;height:100%;transform-origin:left;animation:grow .55s ease-out both}
+.bench .meter.hot i{background:#ffb385}
+.bench output{display:block;font:normal 1.48em/1.23 Georgia,serif;color:#ffe0ba;margin-top:.85em}
+.bench .options{display:flex;flex-wrap:wrap;gap:.4em;margin-top:1.1em}
+.bench button{cursor:pointer;font:inherit;font-size:.9em;padding:.44em .7em;border:1px solid #a2bcac;border-radius:3px;color:inherit;background:transparent}
+.bench button[aria-pressed=true]{background:#f7f7ee;color:#163e38}
+.bench :focus-visible,#direction select:focus-visible{outline:3px solid #eb925d;outline-offset:2px}
+.bench .matrix{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:.28em;margin:.4em 0 1em}
+.bench .matrix span{background:#ffffff18;text-align:center;padding:.55em .1em}
+.bench .matrix .on{background:#ffbd91;color:#123b35;animation:arrive .38s ease both}
+.bench .matrix .off{color:#b6c7be;text-decoration:line-through}
+.bench .row{display:flex;align-items:baseline;justify-content:space-between;gap:.8em;border-bottom:1px solid #ffffff42;padding:.52em 0}
+.bench .row strong{color:#ffe0ba;text-align:right}
+.bench .sequence{list-style:none;counter-reset:stage;margin:0;padding:0}
+.bench li{counter-increment:stage;display:flex;gap:1em;align-items:center;padding:.55em 0;border-bottom:1px solid #ffffff42;animation:arrive .45s ease both;animation-delay:calc(var(--step)*.17s)}
+.bench li:before{content:counter(stage,decimal-leading-zero);font:1.36em Georgia,serif;color:#ffc391}
+#direction details{margin-top:1.2rem;max-width:96ch}
+#direction .source{display:inline-block;margin:.5rem 0}
+#direction .reader-hint{border-top:1px solid var(--line);padding-top:.55rem;max-width:none}
+@media screen and (min-width:1001px) and (max-height:900px){
+  #direction{padding-block:1rem .5rem}
+  #direction .paper-strip{padding-bottom:.45rem;margin-bottom:.6rem}
+  #direction .paper-view h2{font-size:clamp(2rem,min(3.2vw,5.8vh),3.4rem);margin:.2em 0 .45em}
+  #direction .bench{padding:1rem 1.3rem;line-height:1.38}
+  #direction .bench :is(figcaption,.matrix){margin-bottom:.6em}
+  #direction .bench .matrix span{padding-block:.32em}
+  #direction .bench .row{padding-block:.38em}
+  #direction .bench :is(output,.options){margin-top:.6em}
+  #direction .copy p:last-child{margin-bottom:0}
+  #direction details{margin-top:.7rem;padding-block:.35rem}
+  #direction .source{margin:.25rem 0}
+  #direction .reader-hint{padding-top:.32rem}
+}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.bench *{animation:none!important}}
+@media(max-width:1000px){#direction .split{grid-template-columns:1fr}#direction .copy{grid-row:1}#direction .paper-strip{grid-template-columns:1fr auto auto}#direction select{grid-row:1;grid-column:1/-1;padding-left:0}#direction .count{grid-row:2}}
+@media print{#direction .paper-strip{display:none}#direction .bench{print-color-adjust:exact;-webkit-print-color-adjust:exact}#direction .options{display:none}#direction .split{grid-template-columns:1fr 1fr}#direction .copy{grid-row:auto}#direction .paper-view h2{font-size:26pt}.bench *{animation:none!important}}
 </style></head><body>
 <aside><div class="name">Apple Rose<br>Alce</div><p class="role">Embedded control &amp; edge inference</p>
 <button class="menu-switch" aria-controls="papers" aria-expanded="false">Papers (23) · Topics (22)</button>
@@ -138,12 +192,11 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
 <p class="verdict">Distance alone cannot account for the co-located result. Because the denominator is scheduled updates, a missing record could originate in the sampling schedule, the radio link or the backend. The data do not identify which stage failed.</p>
 <details><summary>How would I locate the loss?</summary><p>Give each scheduled update an identifier and count it at sampling, transmission, gateway reception and database insertion. Compare counts at adjacent stages.</p></details>
 <p class="source">Team results · Geo-Goat, EECSI 2026 submission manuscript.</p><a class="jump" href="#direction">Continue to the research question</a></section>
-<section class="panel" id="direction"><div class="meta">Proposed research direction · 3 minutes</div><h2>When does sharing a processor help two models meet a deadline?</h2><p class="lead">My hypothesis is that overlapping audio and vision inference helps at light load, but contention for shared resources can erase that benefit as the input rate rises. I want to measure where that happens.</p>
-<div class="flow"><span><b>Hold constant</b>Replay the same labeled recordings using the same models, inputs and device settings.</span><span><b>Change one thing</b>Run the pipelines sequentially, then concurrently. Repeat each condition.</span><span><b>Measure</b>Record power over time, per-event latency and correct detections within a fixed deadline.</span></div>
-<p><b>How I would judge the result.</b> Sweep the input rate and count correct detections completed before a fixed deadline per joule. Also report missed events and 95th-percentile latency so an average cannot hide a stalled pipeline. If concurrency retains its advantage throughout the tested range, the predicted crossover is unsupported there.</p>
-<p class="verdict"><b>Bottleneck to test.</b> If the pipelines slow each other down, are their threads waiting for CPU time, or are running threads spending more cycles waiting for data from memory?</p>
-<details><summary>How would I distinguish the possible causes?</summary><p>Compare each model alone with the paired runs. Log CPU utilization, frequency, temperature and supported cache or memory counters. Repeat with fixed core allocation and thread counts. Treat a change in counters as a clue, then vary one resource constraint to test the explanation.</p></details>
-<a class="source" href="https://homepage.citi.sinica.edu.tw/pages/hycheng/descriptions_en.html">Related research · Memory systems and energy-efficient computing</a><a class="jump" href="#map">Return to water-level sensing</a></section>
+<section class="panel" id="direction">
+<div class="meta">Proposed research direction</div>
+<h2>Hardware-software co-design for edge inference</h2>
+<p class="lead">How can a device deliver more correct predictions on time within the same power budget?</p>
+</section>
 <section class="panel" id="swips"><div class="meta">Publisher abstract</div><h2>From problem analysis to design thinking: SWiPS</h2><p class="lead">Analysis of 10,896 Iligan City traffic incidents from 2020 to 2025, plus interviews and problem analysis, informed a proposed crosswalk system. YOLOv8 would detect pedestrians, and lights and audio would warn road users. The authors report that 57.7% of incidents occurred in peak hours.</p><p class="verdict"><b>Evaluation question.</b> How often does a proposed warning change driver yielding per pedestrian crossing?</p><a class="source" href="https://doi.org/10.1016/j.procs.2026.07.006">Publication or project record</a></section>
 <section class="panel" id="yolo-benchmark"><div class="meta">Publisher abstract</div><h2>Performance analysis of YOLO-based architecture for water-level monitoring</h2><p class="lead">The team compared YOLOv5 and YOLOv8 detector variants on labeled images. YOLOv5xu and YOLOv8x both reached 82.1% mean average precision (mAP), versus 53.5% for YOLOv5nu and 56.5% for YOLOv8n. The paper describes cloud-based model training and testing.</p><p class="verdict"><b>Evaluation question.</b> How does detector accuracy translate into water-height error in centimetres?</p><a class="source" href="https://doi.org/10.1007/978-3-032-10824-1_28">Publication or project record</a></section>
 <section class="panel" id="esp32-sound"><div class="meta">Published paper</div><h2>Low-cost ESP32 sound acquisition with MATLAB</h2><p class="lead">An ESP32-based acquisition board passes sound readings to MATLAB and supports local storage. The study reports reference-meter calibration from 20 to 80 dB, in 5 dB increments, R-squared 0.984 and mean error below 2.3 dB. It also reports one-hour measurements in each of four campus locations.</p><p class="verdict"><b>Evaluation question.</b> Are low-level readings accurate below the 20 dB calibration floor?</p><a class="source" href="https://doi.org/10.12928/TELKOMNIKA.v24i2.27557">Publication or project record</a></section>
@@ -350,7 +403,195 @@ function pairMethod(view){
   if(!fig?.matches('figure'))return;
   const row=make('div','method-pair');lead.before(row);row.append(lead,fig);
 }
-pairMethod(document.getElementById('direction'));
+// Each example uses local inputs. The paper results stay separate from the illustrations.
+function researchDirection(){
+  const section=document.getElementById('direction');
+  const schedule=section.querySelector('figure');
+  const frame=make('div','paper-frame'),strip=make('div','paper-strip');
+  const row=(name,value)=>`<div class="row"><span>${name}</span><strong>${value}</strong></div>`;
+  const meter=(name,value,fraction,hot=false)=>`<div class="meter ${hot?'hot':''}"><span>${name}</span><strong>${value}</strong><div><i style="width:${fraction*100}%"></i></div></div>`;
+  const matrix=(cols,items,style)=>`<div class="matrix" style="--cols:${cols}">${items.map((x,i)=>`<span class="${style(i)}">${x}</span>`).join('')}</div>`;
+  const sequence=(...steps)=>'<ol class="sequence">'+steps.map((s,i)=>`<li style="--step:${i}">${s}</li>`).join('')+'</ol>';
+  const result=s=>'<output>'+s+'</output>';
+  const lab=['Hsiang-Yun Cheng, CITI research overview','https://homepage.citi.sinica.edu.tw/pages/hycheng/descriptions_en.html'];
+  const tris=['Wu et al., Tris-GCN, ISLPED 2026','https://doi.org/10.1145/3816440.3818567'];
+  const slides=[
+    {
+      name:'Research question',tag:'Hardware-software co-design for edge inference',
+      title:'How much inference can a fixed power budget support?',
+      a:['My starting point','In embedded systems, I translate requirements into a prototype, test the components together and evaluate the system in deployment or simulation. The available hardware usually sets the limits I design around.'],
+      b:['My research interest','I want to find out when changing how software uses memory is enough, and when the device needs a different memory architecture to deliver more correct predictions on time.'],
+      caption:'Following one prediction through a device',
+      draw:()=>sequence('An input arrives and starts the deadline clock.','The device retrieves model weights and input data.','The processor computes intermediate features.','The application receives the prediction.')+result('Where does the device spend time and energy?'),
+      note:['What makes this a co-design question?','Software decides which operations to execute and in what order. Hardware determines how much data can stay nearby and how many operations can run together. I would first measure the best software schedule I can find on a fixed device. Then I would test whether changing one hardware constraint shifts that limit.'],
+      source:lab
+    },
+    {
+      name:'Memory reuse',tag:'Mechanism 1: data movement',
+      title:'Why fetch the same weights twice?',
+      a:['One layer, two requests','A layer multiplies each input by learned numbers called weights. Here both requests use the same four weights. A cache is a small, fast memory near the processor that can keep them for the next request.'],
+      b:['What changes','If other data displace the weights between requests, the device fetches them again. Reusing them cuts traffic across the memory interface while leaving the arithmetic unchanged.'],
+      caption:'Worked example with four 32-bit weights',options:['Reload weights','Reuse weights'],
+      draw:i=>row('Input A','[1, 1, 1, 1]')+row('Input B','[2, 0, 1, 0]')+'Weights'+matrix(4,[2,1,3,4],()=>i?'on':'')+row('Output A / B','10 / 7')+meter('Weight reads from main memory',i?'16 B':'32 B',i ? 0.5 : 1,true)+result(i?'One fetch supplies both requests.':'Each request fetches 16 bytes.'),
+      note:['How the calculation works','For B, multiply matching entries and add: 2 × 2 + 0 × 1 + 1 × 3 + 0 × 4 = 7. A 32-bit weight occupies four bytes. Four weights need 16 bytes. This counts weight payload only, ignoring cache-line rounding, input reads and output writes. Halving this traffic does not imply halving total energy.']
+    },
+    {
+      name:'Bottleneck test',tag:'Worked example: Amdahl’s law',
+      title:'Why does 5× faster arithmetic save only 20 ms?',
+      a:['Baseline','Suppose a request takes 100 ms. The processor spends 25 ms on arithmetic and 60 ms moving data. Acquisition takes 5 ms and the final processing takes 10 ms. The stages run one after another.'],
+      b:['Which change matters more?','Speeding up arithmetic alone saves 20 ms. Cutting transfer time from 60 to 15 ms saves 45 ms. The larger gain comes from the stage that consumed more time in this example.'],
+      caption:'Illustrative timing, with a common 100 ms scale',options:['Baseline','5× compute','4× transfer','Both'],
+      draw:i=>{
+        const mem=i>=2?15:60,compute=i%2?5:25,total=15+mem+compute;
+        return meter('Acquisition','5 ms',.05)+meter('Transfer',mem+' ms',mem/100,true)+meter('Arithmetic',compute+' ms',compute/100)+meter('Final processing','10 ms',.1)+result(total+' ms total, '+(100/total).toFixed(2)+'× overall speedup');
+      },
+      note:['What if the stages overlap?','Overall speedup equals baseline time divided by new time. For compute alone, 100 / (75 + 25 / 5) = 1.25. If memory transfers overlap computation, adding their durations double-counts time. I would trace the chain of dependencies that determines completion time and measure the request from arrival to output.']
+    },
+    {
+      name:'Compute or memory?',tag:'Mechanism 2: the Roofline model',
+      title:'When does memory bandwidth limit throughput?',
+      a:['Two limits','Bandwidth is how many bytes memory can deliver each second. Arithmetic intensity counts operations per byte transferred. Their product estimates the fastest rate at which memory can supply useful work.'],
+      b:['A diagnostic test','Compare that rate with the processor’s arithmetic limit. The lower one sets a ceiling. If reuse raises the memory ceiling above the compute limit, further reuse alone cannot raise this model’s performance ceiling.'],
+      caption:'Illustrative processor with 10 GB/s memory bandwidth',options:['2 operations/B','5 operations/B','10 operations/B'],
+      draw:i=>{
+        const rate=[20,50,100][i];
+        return meter('Compute limit','50 Gop/s',.5)+meter('Memory limit',rate+' Gop/s',rate/100,true)+row('Predicted ceiling',Math.min(50,rate)+' Gop/s')+result(['Memory limits throughput.','Both limits coincide.','Arithmetic limits throughput.'][i]);
+      },
+      note:['How would I test the prediction?','Gop/s means billions of operations per second. At two operations per byte, 10 billion bytes/s can supply 20 billion operations/s. On a device, I would measure sustained bandwidth and count bytes crossing the same memory boundary. Low performance below both ceilings could instead reflect irregular accesses, synchronization or idle execution units.'],
+      source:['Williams, Waterman and Patterson, Roofline, UC Berkeley','https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html']
+    },
+    {
+      name:'FAMP: pruning',tag:'Paper 1: incremental learning on edge devices',
+      title:'Which work can a smaller model actually skip?',
+      a:['What Hung et al. report','FAMP removes entire filters before a model learns new classes. It carries filter choices across updates to reduce forgetting. Compared with updating full models, the authors report 35% less training time on average and a 2.78% accuracy drop.'],
+      b:['My interpretation','A filter produces one output channel. Scattered zeros can leave the processor running the original dense calculation. Removing a whole filter lets software shrink the output and the matching input of the next layer. I would measure inference separately.'],
+      caption:'Toy layer: three filters, four weights each',options:['Full layer','Zero weights','Remove filter'],
+      draw:i=>'Each row produces one output.'+matrix(4,[1,2,3,4,2,3,1,2,4,2,1,3].map((v,k)=>i===1&&k%3===0?0:v),k=>i===2&&k>=4&&k<8?'off':i===1&&k%3===0?'on':'')+row('Active output channels',i===2?2:3)+row('Dense products per position',i===2?8:12)+result(['All three filters run.','Four zeros, still twelve products.','The smaller layer skips four products.'][i]),
+      note:['How does incremental learning change the problem?','A model must learn new classes without losing accuracy on classes it saw earlier. FAMP combines fine-tuning with the incremental update rather than adding a separate fine-tuning pass afterward. I would evaluate old and new classes separately. The toy filters illustrate dimensions only, not the paper’s selection rule.'],
+      source:['Hung et al., Filter-Based Adaptive Model Pruning, DATE 2025 abstract','https://date25.date-conference.com/programme#:~:text=Filter%2Dbased%20Adaptive%20Model%20Pruning']
+    },
+    {
+      name:'SPATEM: mapping',tag:'Paper 2: computation in resistive memory',
+      title:'Where should each calculation run?',
+      a:['What Tsou et al. report','A resistive memory array stores weights at row and column intersections. Accuracy constraints limit how much of each array can operate at once. SPATEM places weight groups across arrays and schedules their calculations according to which inputs are ready.'],
+      b:['My interpretation','Placement determines which operations can run together. Timing determines whether the next layer must wait. The authors report average reductions of 29.24% in inference latency and 31.28% in communication overhead. Neither figure measures energy savings.'],
+      caption:'Illustrative schedule: C needs both A and B',options:['Same array','Split arrays'],
+      draw:i=>'Time slots'+matrix(4,['Array','1','2','3','X','A',i?'C':'B',i?'idle':'C','Y',i?'B':'idle','idle','idle'],k=>[5,6,i?9:7].includes(k)?'on':'')+row('Completion',i?'2 slots':'3 slots')+result(i?'A and B run together. C starts next.':'B waits for A to release array X.'),
+      note:['Why can’t all the cells compute together?','Applying voltages to rows produces column currents that represent weighted sums. Cell variation and conversion of analog currents into digital values limit precision. The paper calls the subset that can operate together an operation unit. The example assumes one operation per array per slot and ignores transfer cost. Moving B to another array only helps if communication does not consume the saved time.'],
+      source:['Tsou et al., This is SPATEM!, ASP-DAC 2022','https://daes.cs.tu-dortmund.de/storages/daes-cs/r/publications/Spatem-preprint.pdf']
+    },
+    {
+      name:'Tris-GCN: data path',tag:'Paper 3: computing inside flash storage',
+      title:'Why does a graph need two kinds of computation?',
+      a:['What Wu et al. report','A graph convolutional network gathers information from neighboring nodes, then applies learned weights to the result. Tris-GCN uses specialized flash blocks for these tasks so fewer intermediate values have to travel through the storage interface.'],
+      b:['My interpretation','The neighbors change from node to node, but the same transformation applies to every node. I would examine the irregular reads and the repeated arithmetic separately before deciding where to place each operation.'],
+      caption:'Toy citation graph with equal weights and a self-loop',options:['Neighbors','Aggregate','Combine'],
+      draw:i=>row('A reads itself, B and C','A, B, C')+row('Database / architecture scores','A [3, 0]')+row('Neighbor B','[0, 3]')+row('Neighbor C','[3, 3]')+result(['Read three pairs of topic scores.','[(3 + 0 + 3) / 3, (0 + 3 + 3) / 3] = [2, 2]','ReLU(2 × 1 + 2 × 2 + 0) = 6'][i]),
+      note:['How does the flash data path work?','The example uses invented topic scores, not the paper’s dataset. The self-loop includes A in its own average. The learned weights are 1 and 2, the additive bias is zero, and ReLU keeps positive values and replaces negatives with zero. In Tris-GCN, aggregation results pass through controller memory before the flash combination engines multiply them by stored weights. The design reduces transfers but does not eliminate them.'],
+      source:tris
+    },
+    {
+      name:'Tris-GCN: buffering',tag:'Paper 3: Figure 12(a), Amazon dataset',
+      title:'When do larger transfer groups stop helping?',
+      a:['What Wu et al. report','Tris-GCN accumulates intermediate results in a page buffer, a temporary area beside flash memory. Sending several results together reduces transfers over a shared channel. The authors simulate four transfer schedules for the combination phase.'],
+      b:['My interpretation','Moving from four to eight nodes saves only 19 ms across this phase. Once computation dominates, reducing channel traffic helps less. For a live stream, I would also measure how long the first request waits for the rest of its group.'],
+      caption:'Simulated combination time, not whole-model latency',
+      draw:()=>meter('After each multiplication','9.954 s',1)+meter('After 1 node','0.766 s',.766/9.954)+meter('After 4 nodes','0.398 s',.398/9.954,true)+meter('After 8 nodes','0.379 s',.379/9.954,true)+result('4 to 8 nodes: 4.8% less time'),
+      note:['What exactly changes between runs?','In this configuration, one node requires 13 vector–matrix multiplications. Four nodes require 52, and eight require 104. The buffer holds more partial results before a transfer. The relative reduction is (0.398 − 0.379) / 0.398. The experiment models a modified solid-state drive, so these times cannot predict performance on a microcontroller.'],
+      source:tris
+    },
+    {
+      name:'Adaptive batching',tag:'Proposed mechanism: a deadline-aware scheduler',
+      title:'How long can the first request wait?',
+      a:['Hypothesis','Grouping requests may let the processor reuse weights. At low arrival rates, waiting to fill the group can erase the benefit. I would compare an adaptive rule against immediate execution and fixed groups of four.'],
+      b:['Proposed rule','Start a timer when the oldest request arrives. Launch when four requests are ready or when waiting longer would consume the time reserved for execution. Estimate that reserve on separate calibration data.'],
+      caption:'Illustration: 50 ms deadline, 20 ms execution reserve',options:['Slow arrivals','Fast arrivals'],
+      draw:i=>row('Arrival interval',i?'6 ms':'15 ms')+row('Time to collect four',i?'18 ms':'45 ms')+row('Latest planned start','30 ms')+meter('Wait before launch',i?'18 ms':'30 ms',i ? 0.36 : 0.6,true)+row('Requests at launch',i?'4':'3')+result(i?'The group fills at 18 ms.':'The timer expires at 30 ms.'),
+      note:['What could make this policy fail?','The first request arrives at 0 ms. At 15 ms intervals the next arrivals are at 15, 30 and 45 ms. The example includes the arrival at 30 ms before dispatch. On a real device, I would account for queue backlog, dispatch overhead and execution variability by batch size. The reserve is an estimate, not a deadline guarantee.']
+    },
+    {
+      name:'Shared processor',tag:'Proposed experiment: two workloads',
+      title:'When does overlapping two models help?',
+      a:['A second test','I would replay the same labeled audio and video on one device. First I would run each model alone, then run the pair in sequence and finally allow them to overlap. I would keep batching fixed for this comparison.'],
+      b:['What could explain a slowdown?','A thread might wait for processor time, or it might run but stall while fetching data. I would compare scheduling traces with cache misses and memory traffic, then repeat with fixed core assignments.'],
+      note:['What would contradict my hypothesis?','I expect overlap to help at light load and potentially hurt as the models compete for shared resources. If overlap keeps its advantage across the tested rates, the predicted crossover has no support in that range. Changes in cache misses alone cannot establish the cause. I would log frequency and temperature to check for thermal throttling.']
+    },
+    {
+      name:'Experimental workflow',tag:'Proposed evaluation: controlled replay',
+      title:'Which policy delivers more useful predictions?',
+      a:['Primary measure','Count predictions that are both correct and on time, then divide by total device energy during replay. I would measure power at the device input and integrate it over time, including waiting and the final queue drain.'],
+      b:['Conditions for a fair comparison','Use identical input arrivals, model weights and device settings. Repeat the runs in randomized order. Report accuracy, dropped requests, deadline misses and 95th-percentile latency alongside average power.'],
+      caption:'Proposed test protocol',
+      draw:()=>sequence('Calibrate execution times by batch size.','Freeze the policy and set a power limit.','Replay unseen steady and bursty traffic.','Compare policies at each arrival rate.')+result('Correct, on-time predictions per joule'),
+      note:['Why report more than one measure?','For example, 90 correct, timely results using 30 joules gives 3 useful results per joule. A policy could inflate that ratio by dropping hard requests. I would require minimum accuracy and delivery coverage before comparing efficiency. I would also report the largest sustained input rate that meets those constraints without a growing queue. The 95th percentile is the time by which 95% of completed requests finish, measured from arrival.']
+    },
+    {
+      name:'Architecture decision',tag:'Research direction: energy-efficient memory systems',
+      title:'When would I change the hardware?',
+      a:['First, test the software limit','If a different schedule meets the accuracy, deadline and power targets, I would quantify the conditions where it works. If performance still falls short, I would identify the memory transfers that remain on the critical path.'],
+      b:['Then, test an architectural change','I would validate a simulator against the device traces and vary local memory capacity independently of bandwidth. My goal is to identify when more local storage helps enough to justify its energy cost.'],
+      caption:'Proposed tests and alternative explanations',
+      draw:()=>row('Repeated weight reads','Vary local capacity')+row('A saturated memory link','Vary bandwidth')+row('No gain from either','Inspect compute stalls')+result('Which constraint changes the number of requests the device can serve?'),
+      note:['What would count as a contribution?','I would aim for a rule that predicts when to group requests, when to run them immediately and when local memory capacity changes that decision. I would test the rule on workloads outside the calibration set. If the simulated baseline fails to reproduce measured trends, I would revise the model before drawing hardware conclusions.'],
+      source:lab
+    }
+  ];
+  const select=make('select'),count=make('span','count');
+  select.setAttribute('aria-label','Research direction slide');
+  const prev=make('button','view-choice','Previous'),next=make('button','view-choice','Next');
+  strip.append(count,select,prev,next);
+  slides.forEach((s,n)=>{
+    select.add(new Option((n+1)+'. '+s.name,n));
+    const v=make('article','paper-view'),split=make('div','split'),copy=make('div','copy');
+    v.id='direction-'+(n+1);
+    v.append(make('div','meta',s.tag),make('h2','',s.title),split);
+    if(s.draw){
+      const fig=make('figure','bench'),plot=make('div'),options=make('div','options');
+      fig.append(make('figcaption','',s.caption),plot);
+      function render(i){
+        plot.innerHTML=s.draw(i);
+        Array.from(options.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      }
+      if(s.options){
+        plot.setAttribute('aria-live','polite');
+        s.options.forEach((name,i)=>{
+          const b=make('button','',name);
+          b.onclick=()=>render(i);
+          options.append(b);
+        });
+        fig.append(options);
+      }
+      render(0);
+      split.append(fig);
+    }else split.append(schedule);
+    for(const [heading,body] of [s.a,s.b]){
+      const p=make('p');
+      p.append(make('b','',heading),body);
+      copy.append(p);
+    }
+    split.append(copy);
+    const detail=make('details');
+    detail.append(make('summary','',s.note[0]),make('p','',s.note[1]));
+    v.append(detail);
+    if(s.source){
+      const a=make('a','source',s.source[0]);
+      a.href=s.source[1];a.target='_blank';a.rel='noopener';v.append(a);
+    }
+    frame.append(v);
+  });
+  section.replaceChildren(strip,frame,make('p','reader-hint','Left / right or swipe: change slide. Open the question for technical notes.'));
+  const deck=registerDeck(section,frame,slides.map(s=>s.name),'Research direction',(n)=>{
+    select.value=String(n);
+    count.textContent=(n+1)+' / '+slides.length;
+    prev.disabled=n===0;next.disabled=n===slides.length-1;
+    if(document.activeElement===prev&&prev.disabled)next.focus({preventScroll:true});
+    if(document.activeElement===next&&next.disabled)prev.focus({preventScroll:true});
+  });
+  select.onchange=()=>deck.show(select.selectedIndex,true,true);
+  prev.onclick=()=>deck.show(deck.at-1,true,true);
+  next.onclick=()=>deck.show(deck.at+1,true,true);
+}
+researchDirection();
 for(const link of links){
   const id=link.hash.slice(1),section=document.getElementById(id),title=link.textContent;
   const evidence=critiques[id],source=section.querySelector('.source')?.cloneNode(true);
@@ -380,33 +621,46 @@ for(const link of links){
     if(source){if(id!=='map')origin.append(document.createTextNode(provenance+' · '));const ref=source.cloneNode(true);if(ref.matches('a')&&id==='map')ref.textContent='Alce et al. · AWD calibration, system logic and pump test';origin.append(ref)}else origin.append(document.createTextNode(provenance));
     if(!publications)view.append(origin);frame.append(view);
   }
-  const views=Array.from(frame.children),buttons=[],deck={at:0};
+  const buttons=[];
+  Array.from(frame.children).forEach((view,i)=>{
+    if(!view.id)view.id=id+'-view-'+(i+1);
+    const b=make('button','view-choice',(i+1)+' · '+labels[i]);b.type='button';b.setAttribute('aria-controls',view.id);
+    b.onclick=()=>deck.show(i,true,true);buttons.push(b);strip.append(b);
+  });
+  const hint=make('p','reader-hint','Left / right: explore this paper. Up / down: change topic. On touch, swipe sideways within the paper.');
+  section.append(strip,frame);if(publications)section.append(publications);section.append(hint);
+  const deck=registerDeck(section,frame,labels,title,n=>{
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+    if(document.activeElement?.closest('.paper-strip')===strip)buttons[n].focus({preventScroll:true});
+  });
+}
+function registerDeck(section,frame,labels,title,updateControls){
+  const id=section.id,views=Array.from(frame.children),deck={at:0,show};
+  views.forEach((v,i)=>{
+    v.setAttribute('role','region');v.setAttribute('aria-label',title+': '+labels[i]);
+  });
   function show(n,fromUser=false,align=false){
-    if(n<0||n>=views.length)return;
+    if(!views[n])return;
     const prev=deck.at;deck.at=n;
-    views.forEach((v,i)=>{v.hidden=i!==n;buttons[i].setAttribute('aria-pressed',String(i===n))});
+    views.forEach((v,i)=>{v.hidden=i!==n});
+    updateControls(n);
     if(fromUser&&prev!==n){
+      if(id==='direction')history.replaceState(null,'',n?'#'+views[n].id:'#direction');
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)views[n].animate([{transform:'translateX('+(n>prev?'10%':'-10%')+')',opacity:.35},{transform:'translateX(0)',opacity:1}],{duration:250,easing:'ease-out'});
       live.textContent=title+', '+labels[n]+', '+(n+1)+' of '+views.length;
       if(align)section.scrollIntoView({block:'start'});
-      if(document.activeElement?.closest('.paper-strip')===strip)buttons[n].focus({preventScroll:true});
     }
   }
-  views.forEach((view,i)=>{
-    if(!view.id)view.id=id+'-view-'+(i+1);
-    view.setAttribute('role','region');view.setAttribute('aria-label',title+': '+labels[i]);
-    const b=make('button','view-choice',(i+1)+' · '+labels[i]);b.type='button';b.setAttribute('aria-controls',view.id);
-    b.onclick=()=>show(i,true,true);buttons.push(b);strip.append(b);
-  });
-  const hint=make('p','reader-hint','Left / right: explore this paper. Up / down: change topic. On touch, swipe sideways within the paper.');
-  section.append(strip,frame);if(publications)section.append(publications);section.append(hint);deck.show=show;decks.set(id,deck);show(0);
+  decks.set(id,deck);show(0);
   let touch=null;
   frame.addEventListener('touchstart',e=>{touch=null;if(e.touches.length!==1||e.target.closest('button,input,select,textarea,summary,a'))return;const t=e.touches[0];touch=[t.clientX,t.clientY]},{passive:true});
   frame.addEventListener('touchcancel',()=>{touch=null},{passive:true});
   frame.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];touch=null;if(Math.abs(dx)>55&&Math.abs(dx)>1.5*Math.abs(dy))show(deck.at+(dx<0?1:-1),true,true)},{passive:true});
+  return deck;
 }
 addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey||e.target.closest('input,select,textarea,button:not(.view-choice),summary,[contenteditable=true]'))return;
+  if(e.altKey||e.ctrlKey||e.shiftKey||e.metaKey||e.target.closest('input,select,textarea,[contenteditable=true]'))return;
+  if(!e.target.closest('#direction')&&e.target.closest('button:not(.view-choice),summary'))return;
   const vertical={ArrowUp:-1,ArrowDown:1,PageUp:-1,PageDown:1}[e.key];
   if(vertical){const target=panels[current()+vertical];if(!target)return;e.preventDefault();navigate('#'+target.id);if(e.target.closest('.paper-strip'))target.querySelector('.view-choice[aria-pressed=true]')?.focus({preventScroll:true});return}
   const step={ArrowLeft:-1,ArrowRight:1}[e.key];if(!step)return;
@@ -414,6 +668,10 @@ addEventListener('keydown',e=>{
 });
 function follow(hash){
   const name=hash.slice(1);
+  if(/^direction-\d+$/.test(name)){
+    decks.get('direction').show(Number(name.slice(10))-1);
+    document.getElementById('direction').scrollIntoView();return;
+  }
   if(name==='lora-pm'){decks.get('air-quality').show(1);document.getElementById('air-quality').scrollIntoView();return}
   if(Object.hasOwn(aliases,name)){decks.get('map').show(aliases[name],true);document.getElementById('map').scrollIntoView();return}
   if(decks.has(name))decks.get(name).show(0);
