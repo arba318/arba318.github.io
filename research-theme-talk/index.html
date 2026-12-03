@@ -413,24 +413,32 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
 </article>
 <article class="paper-view" data-topic="Potential research direction">
   <div class="meta">Potential research direction</div>
-  <h2>What slows down inference on an embedded device?</h2>
+  <h2>Resource-efficient computing for embedded AI</h2>
   <div class="summary">
     <figure>
-      <figcaption>Two parts of processing a camera frame</figcaption>
-      <svg viewBox="0 0 420 222" role="img" aria-label="Producing a prediction involves both moving data from memory and running calculations.">
-        <g fill="#a0d6b6"><rect x="3" y="5" width="197" height="87" rx="5"/><rect x="220" y="5" width="197" height="87" rx="5"/></g>
-        <path class="pulse" d="M101 92V116H210V142M318 92V116H210"/>
-        <rect x="43" y="142" width="334" height="74" rx="5" fill="#ffbd91"/>
+      <figcaption>How application behavior informs hardware design</figcaption>
+      <svg viewBox="0 0 420 282" role="img" aria-label="An embedded AI workload raises questions about scheduling, hardware utilization and energy efficiency. These questions can guide hardware-software co-design.">
+        <path class="pulse" d="M210 54V101 M67 101V78H353V101 M67 171V196H353V171 M210 171V220"/>
+        <rect x="56" y="4" width="308" height="50" rx="5" fill="#ffbd91"/>
+        <g fill="#a0d6b6">
+          <rect x="2" y="101" width="130" height="70" rx="5"/>
+          <rect x="145" y="101" width="130" height="70" rx="5"/>
+          <rect x="288" y="101" width="130" height="70" rx="5"/>
+        </g>
+        <rect x="56" y="220" width="308" height="58" rx="5" fill="#ffbd91"/>
         <g text-anchor="middle">
-          <text class="ink" x="101" y="31">Data movement</text><text class="ink" x="101" y="56">Read image data</text><text class="ink" x="101" y="77">and model weights</text>
-          <text class="ink" x="318" y="31">Computation</text><text class="ink" x="318" y="56">Run the model’s</text><text class="ink" x="318" y="77">calculations</text>
-          <text class="ink" x="210" y="171">Time to produce a prediction</text><text class="ink" x="210" y="196">Which part limits performance?</text>
+          <text class="ink" x="210" y="35">Embedded AI workload</text>
+          <text class="ink" x="67" y="130">Workload</text><text class="ink" x="67" y="151">scheduling</text>
+          <text class="ink" x="210" y="130">Hardware</text><text class="ink" x="210" y="151">utilization</text>
+          <text class="ink" x="353" y="130">Energy</text><text class="ink" x="353" y="151">efficiency</text>
+          <text class="ink" x="210" y="255">Hardware-software co-design</text>
         </g>
       </svg>
     </figure>
     <div class="copy">
-      <p><b>One question I’d like to explore</b>If a camera sends frames faster than a device can process them, how much time does the processor spend calculating, and how much time does it spend waiting for data?</p>
-      <p><b>A possible starting point</b>I’d start by measuring where the time goes. If the device repeatedly fetches the same model weights, could reusing a local copy help it process more frames?</p>
+      <p>I am interested in exploring how computing resources can be utilized more efficiently to accommodate the increasing computational demands of AI applications on resource-constrained devices.</p>
+      <p>In particular, I would like to understand how application characteristics influence hardware utilization, computational performance, and energy consumption.</p>
+      <p>I am still exploring which optimization approaches to pursue, but I am interested in investigating the relationship between software behavior and computer architecture.</p>
     </div>
   </div>
 </article>
