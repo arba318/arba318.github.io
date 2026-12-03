@@ -54,7 +54,25 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
 .air-sources{display:grid;gap:.35rem;border-top:1px solid var(--line);padding-top:.7rem;margin-top:1rem;font-size:1rem}.air-sources a{width:fit-content}
 /* Research direction shares the paper reader's keyboard and touch navigation. */
 .separate[aria-current]{color:#ffcca7}
-#direction .paper-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center}
+#direction .paper-strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center}
+#direction .switch-mode{background:var(--ink);color:white}
+#direction .review .copy b{color:var(--ink)}
+#direction .review details summary{color:var(--accent)}
+#direction .review .copy p{margin-bottom:.82em}
+.bench .lesson-art{display:block;width:100%;max-height:clamp(170px,27vh,310px);margin:auto;font:16px "Trebuchet MS",sans-serif}
+.lesson-art text{fill:#fffcef}
+.lesson-art .dark{fill:#103d36;font-weight:bold}
+.lesson-art .focus{fill:#ffbd91}
+.lesson-art .signal{stroke:#ffbd91;stroke-width:3;stroke-dasharray:7 6;animation:travel 1.6s linear 2}
+@keyframes travel{to{stroke-dashoffset:-52}}
+#direction .review .bench output{font-size:1.32em}
+#direction .review .bench button{min-height:2.45em}
+@media(max-width:1000px){
+  #direction .review .split{gap:1rem}
+  #direction .review .copy{grid-row:auto}
+  #direction .review .bench{padding:1rem .8rem}
+  #direction .review .bench output{font-size:1.2em}
+}
 #direction select{font:inherit;color:var(--ink);background:var(--paper);border:0;min-width:0;width:100%;font-weight:bold;padding:.45rem}
 #direction .count{font-variant-numeric:tabular-nums;margin-right:.5rem}
 #direction button:disabled{opacity:.45;cursor:default}
@@ -104,7 +122,7 @@ aside nav{min-height:0;overflow-y:auto;display:block;scrollbar-color:#78998b #12
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes arrive{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.bench *{animation:none!important}}
-@media(max-width:1000px){#direction .split{grid-template-columns:1fr}#direction .copy{grid-row:1}#direction .paper-strip{grid-template-columns:1fr auto auto}#direction select{grid-row:1;grid-column:1/-1;padding-left:0}#direction .count{grid-row:2}}
+@media(max-width:1000px){#direction .split{grid-template-columns:1fr}#direction .copy{grid-row:1}#direction .paper-strip{grid-template-columns:1fr auto auto auto;gap:.22rem}#direction select{grid-row:1;grid-column:1/-1;padding-left:0}#direction .count{grid-row:2;font-size:.92rem;margin:0}#direction .paper-strip button{padding:.5rem .38rem;font-size:.88rem}}
 @media print{#direction .paper-strip{display:none}#direction .bench{print-color-adjust:exact;-webkit-print-color-adjust:exact}#direction .options{display:none}#direction .split{grid-template-columns:1fr 1fr}#direction .copy{grid-row:auto}#direction .paper-view h2{font-size:26pt}.bench *{animation:none!important}}
 </style></head><body>
 <aside><div class="name">Apple Rose<br>Alce</div><p class="role">Embedded control &amp; edge inference</p>
@@ -536,13 +554,201 @@ function researchDirection(){
       source:lab
     }
   ];
+  // The lesson at each index explains the corresponding talk slide.
+  const talkLength=slides.length;
+  const glossary=['Google, Machine Learning Glossary','https://developers.google.com/machine-learning/glossary'];
+  const hardware=['NVIDIA, GPU Performance Background','https://docs.nvidia.com/deeplearning/performance/dl-performance-gpu-background/index.html'];
+  const units=['NIST, SI units of energy and power','https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes'];
+  const mint='#a0d6b6', peach='#ffbd91', dim='#38675d';
+  const art=(description,body)=>`<svg class="lesson-art" viewBox="0 0 380 182" role="img" aria-label="${description}">${body}</svg>`;
+  const label=(x,y,text,cls='')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="middle">${text}</text>`;
+  const box=(x,y,w,h,text,color=mint)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${color}"/>`+label(x+w/2,y+h/2+5,text,color===dim?'':'dark');
+  const wire=(x,y,X,Y,active=true)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#89aa9e" stroke-width="2" class="${active?'signal':''}"/>`;
+  const dot=(x,y,text,active)=>`<circle cx="${x}" cy="${y}" r="21" fill="${active?peach:mint}"/>`+label(x,y+5,text,'dark');
+  const lessons=[
+    {
+      name:'Training and inference',title:'What does a model learn?',
+      a:['Training','A model is a calculation with adjustable numbers called weights. During training, the model predicts an answer, compares it with the known answer and uses the error to adjust those numbers.'],
+      b:['Inference on an edge device','Inference uses the learned numbers to predict an answer for a new input. Edge means the computation happens near the source, for example on a camera’s processor. My question is how efficiently it runs there.'],
+      caption:'Example: classifying a sound',options:['Training','Inference'],
+      draw:i=>art('A recording enters a model. Training uses the known label to adjust its weights.',
+        wire(104,66,136,66)+wire(244,66,276,66)+box(4,45,100,42,i?'New clip':'Clip')+box(136,45,108,42,'Model',peach)+box(276,45,100,42,i?'Bell':'Horn')+
+        label(190,25,i?'Weights stay fixed':'First prediction')+
+        (i?label(190,140,'The device returns a prediction.'):wire(326,87,326,135)+wire(326,135,190,135)+wire(190,135,190,87)+box(66,115,246,40,'True label: bell. Update weights.')))+
+        result(i?'Use what the model learned.':'The error tells the model what to adjust.'),
+      note:['If inference uses fixed weights, why study optimization?','I can change how the device stores and reuses those weights without changing what the model learned. I would verify that predictions stay consistent while measuring time and energy.'],source:glossary
+    },
+    {
+      name:'Processor and memory',title:'Where do the weights live?',
+      a:['Storage and working memory','Flash storage keeps the model when power is off. In this example, the device loads it into dynamic random-access memory (DRAM), the workspace used while programs run. A byte is eight bits.'],
+      b:['Cache hit and cache miss','The central processing unit (CPU) executes instructions. Its cache keeps small copies of recently used data nearby. A hit finds the requested data there. A miss requires another lookup farther away.'],
+      caption:'A simplified CPU memory path',options:['Load model','Cache miss','Cache hit'],
+      draw:i=>art('From persistent storage to working memory, then cache and processor.',
+        [0,1,2].map(k=>wire(190,36+46*k,190,50+46*k,i===k||i===1&&k===2)).join('')+
+        ['Flash storage','DRAM','Cache','CPU'].map((s,k)=>box(20+k*19,4+46*k,340-k*38,32,s,(i===k||i+1===k||i===1&&k===3)?peach:dim)).join(''))+
+        result(['Load the model into working memory.','Fetch a missing block from DRAM.','Read the nearby copy again.'][i]),
+      note:['Why not make the entire memory a cache?','Fast on-chip memory takes chip area and costs energy to maintain. I would first measure how much data a layer needs to reuse before deciding whether a larger cache would help.'],source:hardware
+    },
+    {
+      name:'Latency and throughput',title:'Can a faster system make one request wait longer?',
+      a:['Latency','Latency is the time from one request’s arrival to its answer, including any waiting. A millisecond (ms) is one thousandth of a second. The first request here arrives at 0 ms and the second at 5 ms.'],
+      b:['Throughput','Throughput counts completed requests per unit of time. Processing two together finishes the pair earlier here, but the first request must wait for the second. A deadline applies to each request separately.'],
+      caption:'Illustrative timeline for two requests',options:['One at a time','Batch of two'],
+      draw:i=>art('Waiting and execution for two requests, with a shared time axis in milliseconds.',
+        label(190,18,'Time in milliseconds')+[0,5,10,15,20].map(t=>label(64+14*t,46,t)+wire(64+14*t,54,64+14*t,151,false)).join('')+
+        label(26,86,'A')+label(26,134,'B')+box(64+70*i,64,140+28*i,34,'Run')+box(134+70*(1-i),112,140+28*i,34,'Run')+box(64+70*(1-i),64+48*(1-i),70,34,'Wait',peach)+label(190,175,i?'Both finish at 17 ms':'A finishes at 10 ms, B at 20 ms'))+
+        result(i?'A finishes at 17 ms. Both answers are ready.':'A finishes at 10 ms. B finishes at 20 ms.'),
+      note:['Why did 5× faster compute yield only 1.25× overall?','Only 25 of the 100 ms went to compute. Dividing that part by five gives 5 ms, while the other 75 ms remain. The total is 80 ms, so the speedup is 100 divided by 80. This is Amdahl’s law for stages that do not overlap.']
+    },
+    {
+      name:'Bandwidth and intensity',title:'What do the two lines in a Roofline plot mean?',
+      a:['Memory-bound region','Bandwidth measures how many bytes can move each second. Arithmetic intensity measures how many operations use each byte transferred. At two operations per byte, 10 GB/s can support 20 billion operations per second.'],
+      b:['Compute-bound region','The processor can perform at most 50 billion operations per second here. After five operations per byte, increasing reuse alone no longer raises that ceiling. The actual program can run below either limit.'],
+      caption:'Illustrative Roofline with a linear scale',options:['2 ops/B','5 ops/B','8 ops/B'],
+      draw:i=>{
+        const x=[2,5,8][i],y=Math.min(50,x*10);
+        return art('The memory limit rises until it meets the flat processor limit at five operations per byte.',
+          label(187,17,'Billions of operations per second')+
+          '<path d="M50 28V138H358" stroke="#a0d6b6" fill="none" stroke-width="2"/><path d="M50 138L200 38H350" fill="none" stroke="#ffbd91" stroke-width="4"/>'+
+          label(26,43,'50')+label(26,103,'20')+label(278,63,'Compute')+label(108,55,'Memory')+
+          wire(50+x*30,138,50+x*30,138-y*2)+`<circle cx="${50+x*30}" cy="${138-y*2}" r="6" fill="#fff"/>`+
+          [0,2,5,8,10].map(t=>label(50+30*t,156,t)).join('')+label(198,179,'Operations per byte'))+
+          result('Lower of '+x*10+' and 50 = '+y+' Gop/s');
+      },
+      note:['Does a slow program prove that memory is the bottleneck?','No. A bottleneck is the resource currently limiting progress. I would compare measured traffic with sustained bandwidth and vary data reuse while holding the calculation fixed. Waiting for another task can also slow the program.'],source:slides[3].source
+    },
+    {
+      name:'Filters and pruning',title:'What is a filter, and what does pruning remove?',
+      a:['A filter looks for a pattern','A convolutional neural network (CNN) slides a small grid of weights over an input. Each position gives one score. All the scores from one filter form a feature map, often called an output channel.'],
+      b:['Pruning removes work','A zero weight may still occupy a slot in a calculation. Removing an entire filter can remove its output channel. FAMP stands for Filter-Based Adaptive Model Pruning. It targets learning new classes while retaining older ones.'],
+      caption:'Toy filter scanning a vertical boundary',options:['Flat patch','Boundary'],
+      draw:i=>art('Multiply corresponding cells and add the four products to obtain one filter score.',
+        label(75,24,'Input patch')+label(228,24,'Filter')+
+        [0,1,2,3].map(k=>box(24+54*(k%2),42+44*Math.floor(k/2),49,39,i&&k%2?3:1)+box(177+54*(k%2),42+44*Math.floor(k/2),49,39,k%2?'+1':'−1',peach)).join('')+
+        label(151,89,'×')+label(301,89,'=')+dot(342,84,i?4:0,true)+label(190,163,i?'−1 + 3 − 1 + 3 = 4':'−1 + 1 − 1 + 1 = 0'))+
+        result(i?'A brighter right side gives a positive score.':'Equal values cancel out.'),
+      note:['Can I say FAMP makes inference 35% faster?','No. The authors report a reduction in training time for incremental learning. I would need a separate inference benchmark on the intended hardware to claim a deployment speedup.'],source:slides[4].source
+    },
+    {
+      name:'Memory arrays and scheduling',title:'How can memory perform arithmetic?',
+      a:['Resistive memory','A resistive random-access memory (ReRAM) cell can store a weight through its conductance, which describes how easily current flows. Apply an input voltage to a row. The current through each cell depends on both the voltage and conductance.'],
+      b:['Mapping and scheduling','Currents add along a column. A converter turns the sum into a number. Mapping chooses which cells hold each weight. Scheduling chooses when groups of cells operate, respecting accuracy limits and dependencies.'],
+      caption:'Simplified crossbar with scaled positive values',options:['Row 1','Row 2','Both rows'],
+      draw:i=>art('Two row voltages drive one column of cells with conductances three and two.',
+        wire(270,18,270,142,false)+wire(100,44,270,44,i!==1)+wire(100,104,270,104,i!==0)+
+        box(8,25,92,38,i===1?'Off':'Input 2',i===1?dim:mint)+box(8,85,92,38,i===0?'Off':'Input 1',i===0?dim:mint)+
+        dot(270,44,3,i!==1)+dot(270,104,2,i!==0)+label(333,49,i===1?'0':'2 × 3')+label(333,109,i===0?'0':'1 × 2')+
+        box(178,142,184,34,'Sum = '+[6,2,8][i],peach)+label(83,162,'Cell weights: 3, 2'))+
+        result(['First contribution: 2 × 3 = 6','Second contribution: 1 × 2 = 2','Column sum: 6 + 2 = 8'][i]),
+      note:['Why can’t SPATEM activate every cell together?','Small current errors can accumulate, and the converter has limited precision. SPATEM schedules smaller groups called operation units. My example explains the arithmetic, not the size or precision of a real array.'],source:slides[5].source
+    },
+    {
+      name:'Nodes, vectors and ReLU',title:'How do three papers give node A a score of 6?',
+      a:['Graph and aggregation','Each circle is a paper, or node. A line is an edge linking two papers. A vector is an ordered list. Here it counts database and architecture terms in that order. A reads itself and two neighbors, then averages each column separately.'],
+      b:['Combination and activation','Multiply the averages by learned weights 1 and 2, then add a constant called the bias. Here the bias is zero. A rectified linear unit (ReLU) keeps positive results and turns negative ones into zero.'],
+      caption:'Invented topic counts with equal weighting',options:['Inputs','Average','Apply weights','ReLU'],
+      draw:i=>art('A receives B and C plus its own features. The average is two in each column.',
+        wire(84,63,190,128,i===1)+wire(296,63,190,128,i===1)+
+        '<path d="M170 120C105 87 116 177 175 143" stroke="#ffbd91" fill="none" stroke-width="2"/>'+
+        dot(84,60,'B',i===0)+dot(296,60,'C',i===0)+dot(190,128,'A',i>0)+
+        label(84,23,'[0, 3]')+label(296,23,'[3, 3]')+label(190,176,i?'Average [2, 2]':'A starts at [3, 0]'))+
+        result(['A has three database terms and no architecture terms.','(3 + 0 + 3) / 3 = 2 and (0 + 3 + 3) / 3 = 2','2 × 1 + 2 × 2 + 0 = 6','ReLU(6) = 6. For comparison, ReLU(−6) = 0.'][i]),
+      note:['Does A always become [2, 2] when B is its neighbor?','No. That result depends on the three inputs and their weights. If A averages only itself and B, it gets [1.5, 1.5]. Different nodes can share neighbors. A graph convolutional network (GCN) can also use weights other than equal averages.'],source:tris
+    },
+    {
+      name:'Storage and buffering',title:'What moves between storage and the processor?',
+      a:['Storage and computation','A solid-state drive (SSD) stores data in flash memory. In a conventional path, the host processor receives data to calculate with. In-storage processing (ISP) moves selected work into the drive. Tris-GCN uses modified flash arrays for some calculations.'],
+      b:['Buffer and channel','A buffer temporarily holds data. A channel carries it between components. Collecting small results in a page buffer before sending them together can reduce the number of transfers. It need not reduce the bytes of useful output.'],
+      caption:'Four equal results on one channel, schematic only',options:['Send separately','Collect first'],
+      draw:i=>art('Four results cross the channel individually or in one group.',
+        label(81,22,'Flash results')+label(190,22,'Channel')+label(306,22,'Receiver')+
+        [0,1,2,3].map(k=>box(32,32+35*k,92,28,'R'+(k+1))+(i?'':wire(124,46+35*k,257,46+35*k))).join('')+
+        (i?'<path d="M132 46H149V151H132" fill="none" stroke="#ffbd91" stroke-width="2"/>'+wire(149,98,257,98):'')+
+        box(257,32,101,133,'4 results',peach))+
+        result(i?'One grouped transfer, same payload.':'Four transfers, each with setup work.'),
+      note:['Is this the same as batching requests?','No. Tris-GCN groups intermediate results inside storage. My proposed scheduler groups incoming inference requests. Both can spread overhead across a group, but the second may delay a user’s answer.'],source:tris
+    },
+    {
+      name:'Queues and deadlines',title:'Why start a timer before the batch fills?',
+      a:['Queue and batch','A queue holds waiting requests. A batch is the group a device processes together. The oldest request arrives at 0 ms and has a 50 ms deadline. Reserving 20 ms to run the model leaves 30 ms to wait.'],
+      b:['Scheduling rule','If four requests arrive within 30 ms, launch them together. Otherwise start with the requests already present at 30 ms. This example assumes the processor is free and execution takes exactly 20 ms.'],
+      caption:'Slow arrivals every 15 ms, first request shown',options:['Wait for four','Use timer'],
+      draw:i=>art('A start at 45 ms misses the 50 ms deadline. A start at 30 ms meets it.',
+        [0,15,30,45].map((t,k)=>dot(30+t*4.8,32,k+1,!i||k<3)+label(30+t*4.8,78,t)).join('')+
+        label(320,37,'Arrivals')+label(320,60,'(ms)')+
+        box(30,102,i?144:216,34,'Waiting',dim)+box(30+(i?144:216),102,96,34,'Run',mint)+
+        wire(270,81,270,102)+wire(270,136,270,148)+label(270,169,'Deadline: 50 ms','focus'))+result(i?'30 + 20 = 50 ms. Three requests launch.':'45 + 20 = 65 ms. The first request is 15 ms late.'),
+      note:['Can I promise the timer will prevent missed deadlines?','No. A slow execution or a busy processor can still cause a miss. I would estimate runtime for each batch size on separate data and count actual late and dropped requests under bursty arrivals.'],
+      source:['NVIDIA Triton, Dynamic Batcher','https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html']
+    },
+    {
+      name:'Concurrency and contention',title:'Can two tasks run together and still finish later?',
+      a:['Concurrency and parallelism','A thread is a sequence of instructions. A core is a processor unit that executes instructions. Concurrent tasks overlap in time, even if one core takes turns between them. Parallel tasks execute at the same instant on separate resources.'],
+      b:['Contention and stalls','Two cores may still share a memory channel. Contention occurs when both need it at once. A core can stall, or stop making progress, while waiting for data. The second core helps only if overlap saves more time than the delays cost.'],
+      caption:'Illustrative execution times for two tasks',options:['Sequential','Parallel','Contended'],
+      draw:i=>art('Separate task timelines illustrate shorter and longer completion times with overlap.',
+        [0,10,20,30].map(t=>wire(68+9*t,36,68+9*t,143,false)+label(68+9*t,26,t)).join('')+
+        label(31,74,'A')+label(31,124,'B')+
+        box(68,52,[90,90,207][i],35,[10,10,23][i]+' ms')+box(i?68:158,102,[108,108,234][i],35,[12,12,26][i]+' ms',peach)+label(190,170,'Elapsed time (ms)'))+
+        result(['One after another: 22 ms.','No slowdown: both finish by 12 ms.','With delays, completion takes 26 ms.'][i]),
+      note:['How would I show that memory caused the delay?','I would first check when each thread ran using a timestamped trace. I would then measure memory traffic and change one factor, such as the amount of data each task reuses. More cache misses alone would not prove the cause.'],source:hardware
+    },
+    {
+      name:'Power, energy and p95',title:'Does lower power always mean lower energy?',
+      a:['Watts and joules','Power measures the rate of energy use. One watt is one joule per second. Multiply average power by elapsed seconds to get energy. A lower-power device can consume more energy if it runs for longer.'],
+      b:['What counts as a useful answer?','For my proposed metric, I count only correct answers delivered by their deadlines. Divide that count by the energy used during the whole run. I would also report dropped requests, so skipping difficult inputs cannot hide behind a good ratio.'],
+      caption:'Same 60 correct, timely predictions in each run',options:['4 W for 5 s','3 W for 10 s'],
+      draw:i=>art('The shaded area is power times duration. The lower-power run uses more energy.',
+        label(190,18,'Average power (W)')+
+        [0,1,2,3,4].map(t=>label(24,141-25*t,t)+wire(42,136-25*t,342,136-25*t,false)).join('')+
+        box(42,i?61:36,i?300:150,i?75:100,i?'30 J':'20 J',i?peach:mint)+
+        [0,5,10].map(t=>label(42+t*30,154,t)).join('')+label(190,178,'Duration (s)'))+
+        result(i?'60 / 30 J = 2 useful predictions per joule.':'60 / 20 J = 3 useful predictions per joule.'),
+      note:['What does p95 latency tell me that an average does not?','Sort 100 completed requests from fastest to slowest. Using the nearest-rank definition, p95 is the 95th time. If 95 take 10 ms and five take 200 ms, p95 is still 10 ms. I would also report the fraction missing the deadline and count requests that never finished.'],source:units
+    },
+    {
+      name:'Defending the proposal',title:'What have I done, and what would I test next?',
+      a:['What I can claim','My experience is in building and testing embedded applications. The examples from FAMP, SPATEM and Tris-GCN are findings from other researchers. The scheduler and hardware comparison are experiments I would like to conduct.'],
+      b:['What I still need to establish','A baseline is a reference method. I would compare immediate execution and fixed batches against the timer rule on the same requests. I would test new arrival patterns before claiming the rule generalizes.'],
+      caption:'Practice: choose a possible experimental outcome',options:['Fewer misses','No difference','More misses'],
+      draw:i=>meter('Fixed batch: deadline misses','10 of 100',.5)+meter('Timer: deadline misses',[5,10,15][i]+' of 100',[.25,.5,.75][i],true)+row('Common scale','0 to 20 misses')+result(['Check energy and accuracy before choosing.','The timer shows no benefit on this trace.','Recheck the reserve and queue delays.'][i]),
+      note:['What if the professor asks what is new about this?','I have not established novelty yet. Dynamic batching already exists. I want to test when memory reuse saves enough time and energy to justify waiting. I would compare existing methods first, then use the remaining bottlenecks to decide whether a hardware change is worth studying.'],source:lab
+    }
+  ];
+  const vocabulary=[
+    [['Architecture','How a computer organizes its processing units, memory and the connections between them.'],['Hardware-software co-design','Choosing hardware and software together. For example, choose a local memory size and how much of the model software processes at once.'],['Power budget','The power the device may draw. Specify whether the limit applies to an average over time or a peak.']],
+    [['Bit and byte','A bit is a 0 or 1. Eight bits make one byte (B), so a 32-bit weight occupies four bytes.'],['Memory hierarchy','The levels between the processor and storage. Closer levels usually hold less data but take less time to reach.'],['Locality','Using the same data again soon, or using nearby data, so a fetched block can serve more than one operation.']],
+    [['Critical path','The chain of steps that determines when a result can finish. If two independent steps run together, the longer step may set the completion time.'],['Speedup','Original time divided by new time. Reducing 100 ms to 80 ms gives 1.25× speedup and 20% less time.'],['Overhead','Extra work needed to organize a task, such as setting up a transfer.']],
+    [['GB/s','Gigabytes per second. Here one GB is a billion bytes.'],['Gop/s','Billions of arithmetic operations per second. State how operations are counted when comparing systems.'],['Ceiling','A performance limit under specified assumptions. It does not promise that a program will reach that rate.']],
+    [['Layer','One stage that turns input values into a new set of values.'],['Dense calculation','A calculation that processes all positions, even if some values are zero.'],['Incremental learning','Updating a model as new information arrives. Forgetting means performance on previously learned examples deteriorates.']],
+    [['Crossbar','A grid of intersecting wires with memory cells at their crossings.'],['Analog-to-digital converter (ADC)','A circuit that represents a physical signal as a digital number with limited precision.'],['Processing-in-memory (PIM)','Performing selected computations in memory rather than sending all operands to a separate processor.']],
+    [['Self-loop','An edge from a node back to itself. Here it includes A’s own values in the average.'],['Matrix','A rectangular table of numbers. Multiplying a vector by a matrix can produce several scores, one per output column.'],['Activation','A function applied to a calculated score. ReLU is one example. A bias shifts the score before the activation.']],
+    [['NAND flash','Storage that keeps data without power. In 3D NAND, manufacturers stack memory cells vertically.'],['Page buffer','Temporary circuitry that holds data near the flash array during an operation.'],['Simulation','Using a model of hardware to estimate how it would behave. A simulated result is different from a physical measurement.']],
+    [['Arrival rate','The number of requests arriving per second. Bursty traffic comes in clusters rather than at regular intervals.'],['Dispatch','Starting a waiting group on a processor.'],['Calibration','Measuring execution times beforehand to choose a time reserve, then using different requests to evaluate it.']],
+    [['Scheduler','The part of the system that decides which ready task runs and when.'],['Trace','A time-ordered record of events, such as when each thread ran or waited.'],['Thermal throttling','A device can slow its clock when it gets hot. That can look like a memory slowdown.']],
+    [['Accuracy','The fraction of predictions that match their reference labels.'],['Deadline miss','A request that fails to produce a result in time. Report drops separately and specify how they count.'],['p95','The 95th percentile. It describes a point near the slow end of the observed times, not the worst case.']],
+    [['Hypothesis','A prediction that an experiment could contradict. For example, a timer will reduce deadline misses at low arrival rates.'],['Controlled replay','Feed each policy the same inputs at the same times so the comparison is fair.'],['Generalization','Whether a result still holds on workloads the researcher did not use to design the method.']]
+  ];
+  lessons.forEach((lesson,i)=>{
+    lesson.terms=vocabulary[i];
+    lesson.tag='Basic review '+(i+1)+' of '+lessons.length+': '+lesson.name;
+    slides.push(lesson);
+  });
   const select=make('select'),count=make('span','count');
   select.setAttribute('aria-label','Research direction slide');
   const prev=make('button','view-choice','Previous'),next=make('button','view-choice','Next');
-  strip.append(count,select,prev,next);
+  const toggle=make('button','view-choice switch-mode','Basics');
+  const talkGroup=make('optgroup'),reviewGroup=make('optgroup');
+  talkGroup.label='Interview presentation';
+  reviewGroup.label='Basic review and practice';
+  select.append(talkGroup,reviewGroup);
+  strip.append(count,select,toggle,prev,next);
   slides.forEach((s,n)=>{
-    select.add(new Option((n+1)+'. '+s.name,n));
+    const review=n>=talkLength;
+    const group=review?reviewGroup:talkGroup;
+    group.append(new Option((review?'Review '+(n-talkLength+1):n+1)+'. '+s.name,n));
     const v=make('article','paper-view'),split=make('div','split'),copy=make('div','copy');
+    if(review)v.classList.add('review');
     v.id='direction-'+(n+1);
     v.append(make('div','meta',s.tag),make('h2','',s.title),split);
     if(s.draw){
@@ -571,23 +777,40 @@ function researchDirection(){
     }
     split.append(copy);
     const detail=make('details');
-    detail.append(make('summary','',s.note[0]),make('p','',s.note[1]));
+    detail.append(make('summary','',(review?'Practice: ':'')+s.note[0]),make('p','',s.note[1]));
     v.append(detail);
+    if(s.terms){
+      const terms=make('details');
+      terms.append(make('summary','','Key terms: '+s.terms.map(([word])=>word).join(', ')));
+      for(const [word,meaning] of s.terms){
+        const p=make('p');
+        p.append(make('b','',word+'. '),meaning);
+        terms.append(p);
+      }
+      v.append(terms);
+    }
     if(s.source){
       const a=make('a','source',s.source[0]);
       a.href=s.source[1];a.target='_blank';a.rel='noopener';v.append(a);
     }
     frame.append(v);
   });
-  section.replaceChildren(strip,frame,make('p','reader-hint','Left / right or swipe: change slide. Open the question for technical notes.'));
+  const hint=make('p','reader-hint');
+  section.replaceChildren(strip,frame,hint);
   const deck=registerDeck(section,frame,slides.map(s=>s.name),'Research direction',(n)=>{
     select.value=String(n);
-    count.textContent=(n+1)+' / '+slides.length;
+    const review=n>=talkLength;
+    count.textContent=review?(n-talkLength+1)+' / '+lessons.length:(n+1)+' / '+talkLength;
+    toggle.textContent=review?'Back to talk':'Basics';
+    toggle.title=review?'Return to the matching presentation slide':'Review the terms on this slide';
+    next.textContent=n===talkLength-1?'Start review':'Next';
+    hint.textContent=review?'Try answering aloud before opening the practice question. Back to talk returns to the matching slide.':'Left / right or swipe: change slide. Choose Basics to review this topic.';
     prev.disabled=n===0;next.disabled=n===slides.length-1;
     if(document.activeElement===prev&&prev.disabled)next.focus({preventScroll:true});
     if(document.activeElement===next&&next.disabled)prev.focus({preventScroll:true});
   });
   select.onchange=()=>deck.show(select.selectedIndex,true,true);
+  toggle.onclick=()=>deck.show(deck.at<talkLength?deck.at+talkLength:deck.at-talkLength,true,true);
   prev.onclick=()=>deck.show(deck.at-1,true,true);
   next.onclick=()=>deck.show(deck.at+1,true,true);
 }
