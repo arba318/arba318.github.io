@@ -138,7 +138,11 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
 #introduction .forward{background:var(--ink);color:white}
 #introduction :is(h1,h2){max-width:none;line-height:1.07;text-wrap:balance;margin:.24em 0 .55em}
 #introduction h2{font-size:clamp(2.1rem,3.5vw,4.8rem)}
+#introduction .intro-close{display:grid;place-items:center;min-height:65svh;text-align:center}
+#introduction .intro-close h2{font-size:clamp(3.2rem,9vw,10rem);margin:0}
+#introduction .intro-close h2::after{content:"";display:block;width:1em;height:3px;margin:.32em auto 0;background:var(--accent)}
 #introduction h1{font-size:clamp(2.7rem,4.6vw,6rem);margin-bottom:.25em}
+#introduction .opening .country{margin:0;color:var(--accent);font-size:.9rem;font-weight:600;letter-spacing:.05em}
 #introduction .opening .lead{max-width:82ch;margin:.55em 0 1.2em;line-height:1.43;text-wrap:pretty}
 #introduction :is(.background-columns,.control-studies){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.6vh,2.2rem) clamp(1.5rem,3.4vw,4.4rem);font-size:clamp(1.05rem,1.35vw,1.65rem);line-height:1.42}
 #introduction :is(.background-columns,.control-studies)>div{border-top:2px solid var(--line);padding-top:.55rem}
@@ -249,6 +253,7 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
 <article class="paper-view" data-topic="Background">
   <div class="opening">
     <h1>Apple Rose Buhisan Alce</h1>
+    <p class="country">Philippines</p>
     <p class="lead">Most of my research focuses on applications of embedded systems. I use microcontrollers and single-board computers to turn sensor readings and images into decisions, such as when to start a pump or whether to accept a container for recycling.</p>
     <div class="background-columns">
       <div>
@@ -441,6 +446,9 @@ aside .intro-entry[aria-current]{border-bottom-color:#ffcca7}
       <p>I am still exploring which optimization approaches to pursue, but I am interested in investigating the relationship between software behavior and computer architecture.</p>
     </div>
   </div>
+</article>
+<article class="paper-view" data-topic="Thank you">
+  <div class="intro-close"><h2>Thank you</h2></div>
 </article>
 </div>
 <p class="reader-hint">Left / right or swipe: change slides. Down: open the first development project.</p>
